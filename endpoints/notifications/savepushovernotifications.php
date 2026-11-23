@@ -70,6 +70,12 @@
                 }
             }
         }
+    } else {
+        $response = [
+            "success" => false,
+            "message" => translate('invalid_request_method', $i18n)
+        ];
+        echo json_encode($response);
     }
 
 ?>
