@@ -94,7 +94,7 @@ jobs:
         id: build
         uses: docker/build-push-action@v6
         with:
-          context: ./SubZero-Main
+          context: ./SubZero-Code
           # always resolve php:8.3-fpm-alpine fresh, so a rebuild picks up base image security fixes
           pull: true
           platforms: ${{ matrix.platform }}

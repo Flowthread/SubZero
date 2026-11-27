@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./SubZero-Main/images/siteicons/subzerowhite.png">
-    <source media="(prefers-color-scheme: light)" srcset="./SubZero-Main/images/siteicons/subzero.png">
-    <img alt="SubZero" src="./SubZero-Main/images/siteicons/subzero.png" width="215">
+    <source media="(prefers-color-scheme: dark)" srcset="./SubZero-Code/images/siteicons/subzerowhite.png">
+    <source media="(prefers-color-scheme: light)" srcset="./SubZero-Code/images/siteicons/subzero.png">
+    <img alt="SubZero" src="./SubZero-Code/images/siteicons/subzero.png" width="215">
   </picture>
 
   <h3>See the Big Picture of your money.</h3>
@@ -10,7 +10,7 @@
   <p><strong>SubZero</strong> turns invisible, forgotten monthly subscriptions into one clear picture of the wealth you are leaking.</p>
 
   <p>
-    <a href="./SubZero-Main/LICENSE"><img alt="License: GPLv3" src="https://img.shields.io/badge/license-GPLv3-2563EB?style=flat-square"></a>
+    <a href="./SubZero-Code/LICENSE"><img alt="License: GPLv3" src="https://img.shields.io/badge/license-GPLv3-2563EB?style=flat-square"></a>
     <img alt="PHP" src="https://img.shields.io/badge/PHP-8.x-93C5FD?style=flat-square&logo=php&logoColor=white">
     <img alt="Docker" src="https://img.shields.io/badge/docker-flowthread%2Fsubzero-1D4ED8?style=flat-square&logo=docker&logoColor=white">
     <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-2563EB?style=flat-square">
@@ -23,7 +23,7 @@
     <a href="./README.zh.md"><img alt="繁體中文" src="https://img.shields.io/badge/README-繁體中文-1D4ED8?style=flat-square"></a>
   </p>
 
-  <sub><a href="./README.zh.md">繁體中文版</a> · <a href="./SubZero-Main/docs/research/subscription-fatigue-2026.md">Full research</a> · <a href="./SubZero-Main/docs/research/subscription-fatigue-2026.zh.md">完整研究</a></sub>
+  <sub><a href="./README.zh.md">繁體中文版</a> · <a href="./SubZero-Code/docs/research/subscription-fatigue-2026.md">Full research</a> · <a href="./SubZero-Code/docs/research/subscription-fatigue-2026.zh.md">完整研究</a></sub>
 </div>
 
 ---
@@ -108,27 +108,27 @@ The loop matters more than any single screen: **see the leak → act before the 
 
 **Subscriptions — light & dark**
 
-<img alt="Subscriptions, light theme" src="./SubZero-Main/screenshots/subzero-subscriptions-light.png" width="49%">
-<img alt="Subscriptions, dark theme" src="./SubZero-Main/screenshots/subzero-subscriptions-dark.png" width="49%">
+<img alt="Subscriptions, light theme" src="./SubZero-Code/screenshots/subzero-subscriptions-light.png" width="49%">
+<img alt="Subscriptions, dark theme" src="./SubZero-Code/screenshots/subzero-subscriptions-dark.png" width="49%">
 
 **The Big Picture — dashboard & statistics**
 
-<img alt="Dashboard, light theme" src="./SubZero-Main/screenshots/subzero-dashboard-light.png" width="49%">
-<img alt="Dashboard, dark theme" src="./SubZero-Main/screenshots/subzero-dashboard-dark.png" width="49%">
+<img alt="Dashboard, light theme" src="./SubZero-Code/screenshots/subzero-dashboard-light.png" width="49%">
+<img alt="Dashboard, dark theme" src="./SubZero-Code/screenshots/subzero-dashboard-dark.png" width="49%">
 
-<img alt="Statistics" src="./SubZero-Main/screenshots/subzero-stats.png" width="49%">
-<img alt="Renewal calendar" src="./SubZero-Main/screenshots/subzero-calendar.png" width="49%">
+<img alt="Statistics" src="./SubZero-Code/screenshots/subzero-stats.png" width="49%">
+<img alt="Renewal calendar" src="./SubZero-Code/screenshots/subzero-calendar.png" width="49%">
 
 **Adding a subscription**
 
-<img alt="Add subscription form" src="./SubZero-Main/screenshots/subzero-form.png" width="70%">
+<img alt="Add subscription form" src="./SubZero-Code/screenshots/subzero-form.png" width="70%">
 
 **On the phone — where the renewal actually hits**
 
-<img alt="Mobile subscriptions, light" src="./SubZero-Main/screenshots/subzero-subscriptions-mobile-light.png" width="24%">
-<img alt="Mobile subscriptions, dark" src="./SubZero-Main/screenshots/subzero-subscriptions-mobile-dark.png" width="24%">
-<img alt="Mobile dashboard, light" src="./SubZero-Main/screenshots/subzero-dashboard-mobile-light.png" width="24%">
-<img alt="Mobile dashboard, dark" src="./SubZero-Main/screenshots/subzero-dashboard-mobile-dark.png" width="24%">
+<img alt="Mobile subscriptions, light" src="./SubZero-Code/screenshots/subzero-subscriptions-mobile-light.png" width="24%">
+<img alt="Mobile subscriptions, dark" src="./SubZero-Code/screenshots/subzero-subscriptions-mobile-dark.png" width="24%">
+<img alt="Mobile dashboard, light" src="./SubZero-Code/screenshots/subzero-dashboard-mobile-light.png" width="24%">
+<img alt="Mobile dashboard, dark" src="./SubZero-Code/screenshots/subzero-dashboard-mobile-dark.png" width="24%">
 
 </div>
 
@@ -226,14 +226,14 @@ services:
 ```
 
 ```bash
-cd SubZero-Main
+cd SubZero-Code
 docker compose up -d
 ```
 
 ### 🛠️ Bare metal
 
 1. **PHP 8.x** with `curl`, `gd`, `intl`, `mbstring`, `pdo_sqlite`, `sqlite3`.
-2. Copy the contents of `SubZero-Main/` into your web root (`/var/www/html` in the examples below).
+2. Copy the contents of `SubZero-Code/` into your web root (`/var/www/html` in the examples below).
 3. Make `db/` and `images/uploads/logos/` writable by the web server.
 4. Add the cron jobs:
 
@@ -263,7 +263,7 @@ docker compose up -d
 ## 🧪 Tests
 
 ```bash
-cd SubZero-Main
+cd SubZero-Code
 php tests/run.php
 node tests/csv_export.test.js
 node tests/theme_body_classes.test.js
@@ -308,8 +308,8 @@ Disclosed in full:
 
 SubZero is built on a market analysis of subscription fatigue, zombie subscriptions and student financial vulnerability. The full reports, with methodology notes, national benchmarks, regulatory timelines and source list, live in the repository:
 
-- 🇬🇧 **[Full research report (English)](./SubZero-Main/docs/research/subscription-fatigue-2026.md)**
-- 🇭🇰 **[完整研究報告（繁體中文）](./SubZero-Main/docs/research/subscription-fatigue-2026.zh.md)**
+- 🇬🇧 **[Full research report (English)](./SubZero-Code/docs/research/subscription-fatigue-2026.md)**
+- 🇭🇰 **[完整研究報告（繁體中文）](./SubZero-Code/docs/research/subscription-fatigue-2026.zh.md)**
 
 Headline numbers:
 
@@ -343,7 +343,7 @@ Headline numbers:
 
 ## 📄 License
 
-Released under the **[GNU General Public License v3](./SubZero-Main/LICENSE)**.
+Released under the **[GNU General Public License v3](./SubZero-Code/LICENSE)**.
 
 SubZero builds on the open-source Wallos codebase. Wallos and its contributors remain the authors of the original work, and this distribution keeps the same GPLv3 license and the same promise: software that stays open, inspectable, and free for the people it is meant to help.
 

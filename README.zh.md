@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./SubZero-Main/images/siteicons/subzerowhite.png">
-    <source media="(prefers-color-scheme: light)" srcset="./SubZero-Main/images/siteicons/subzero.png">
-    <img alt="SubZero" src="./SubZero-Main/images/siteicons/subzero.png" width="215">
+    <source media="(prefers-color-scheme: dark)" srcset="./SubZero-Code/images/siteicons/subzerowhite.png">
+    <source media="(prefers-color-scheme: light)" srcset="./SubZero-Code/images/siteicons/subzero.png">
+    <img alt="SubZero" src="./SubZero-Code/images/siteicons/subzero.png" width="215">
   </picture>
 
   <h3>看清你財富的全貌。</h3>
@@ -10,7 +10,7 @@
   <p><strong>SubZero</strong> 把隱形、被遺忘的每月訂閱，化成一張清晰的「大圖」，讓你看見自己正在漏走多少財富。</p>
 
   <p>
-    <a href="./SubZero-Main/LICENSE"><img alt="授權：GPLv3" src="https://img.shields.io/badge/license-GPLv3-2563EB?style=flat-square"></a>
+    <a href="./SubZero-Code/LICENSE"><img alt="授權：GPLv3" src="https://img.shields.io/badge/license-GPLv3-2563EB?style=flat-square"></a>
     <img alt="PHP" src="https://img.shields.io/badge/PHP-8.x-93C5FD?style=flat-square&logo=php&logoColor=white">
     <img alt="Docker" src="https://img.shields.io/badge/docker-flowthread%2Fsubzero-1D4ED8?style=flat-square&logo=docker&logoColor=white">
     <img alt="PWA" src="https://img.shields.io/badge/PWA-可安裝-2563EB?style=flat-square">
@@ -23,7 +23,7 @@
     <a href="./README.md"><img alt="English" src="https://img.shields.io/badge/README-English-1D4ED8?style=flat-square"></a>
   </p>
 
-  <sub><a href="./README.md">English version</a> · <a href="./SubZero-Main/docs/research/subscription-fatigue-2026.zh.md">完整研究報告</a> · <a href="./SubZero-Main/docs/research/subscription-fatigue-2026.md">English research</a></sub>
+  <sub><a href="./README.md">English version</a> · <a href="./SubZero-Code/docs/research/subscription-fatigue-2026.zh.md">完整研究報告</a> · <a href="./SubZero-Code/docs/research/subscription-fatigue-2026.md">English research</a></sub>
 </div>
 
 ---
@@ -108,27 +108,27 @@ flowchart TD
 
 **訂閱列表 — 淺色與深色**
 
-<img alt="訂閱列表，淺色" src="./SubZero-Main/screenshots/subzero-subscriptions-light.png" width="49%">
-<img alt="訂閱列表，深色" src="./SubZero-Main/screenshots/subzero-subscriptions-dark.png" width="49%">
+<img alt="訂閱列表，淺色" src="./SubZero-Code/screenshots/subzero-subscriptions-light.png" width="49%">
+<img alt="訂閱列表，深色" src="./SubZero-Code/screenshots/subzero-subscriptions-dark.png" width="49%">
 
 **大圖 — 儀表板與統計**
 
-<img alt="儀表板，淺色" src="./SubZero-Main/screenshots/subzero-dashboard-light.png" width="49%">
-<img alt="儀表板，深色" src="./SubZero-Main/screenshots/subzero-dashboard-dark.png" width="49%">
+<img alt="儀表板，淺色" src="./SubZero-Code/screenshots/subzero-dashboard-light.png" width="49%">
+<img alt="儀表板，深色" src="./SubZero-Code/screenshots/subzero-dashboard-dark.png" width="49%">
 
-<img alt="統計" src="./SubZero-Main/screenshots/subzero-stats.png" width="49%">
-<img alt="續期日曆" src="./SubZero-Main/screenshots/subzero-calendar.png" width="49%">
+<img alt="統計" src="./SubZero-Code/screenshots/subzero-stats.png" width="49%">
+<img alt="續期日曆" src="./SubZero-Code/screenshots/subzero-calendar.png" width="49%">
 
 **新增訂閱**
 
-<img alt="新增訂閱表單" src="./SubZero-Main/screenshots/subzero-form.png" width="70%">
+<img alt="新增訂閱表單" src="./SubZero-Code/screenshots/subzero-form.png" width="70%">
 
 **手機上 — 續期真正擊中你的地方**
 
-<img alt="手機訂閱列表，淺色" src="./SubZero-Main/screenshots/subzero-subscriptions-mobile-light.png" width="24%">
-<img alt="手機訂閱列表，深色" src="./SubZero-Main/screenshots/subzero-subscriptions-mobile-dark.png" width="24%">
-<img alt="手機儀表板，淺色" src="./SubZero-Main/screenshots/subzero-dashboard-mobile-light.png" width="24%">
-<img alt="手機儀表板，深色" src="./SubZero-Main/screenshots/subzero-dashboard-mobile-dark.png" width="24%">
+<img alt="手機訂閱列表，淺色" src="./SubZero-Code/screenshots/subzero-subscriptions-mobile-light.png" width="24%">
+<img alt="手機訂閱列表，深色" src="./SubZero-Code/screenshots/subzero-subscriptions-mobile-dark.png" width="24%">
+<img alt="手機儀表板，淺色" src="./SubZero-Code/screenshots/subzero-dashboard-mobile-light.png" width="24%">
+<img alt="手機儀表板，深色" src="./SubZero-Code/screenshots/subzero-dashboard-mobile-dark.png" width="24%">
 
 </div>
 
@@ -226,14 +226,14 @@ services:
 ```
 
 ```bash
-cd SubZero-Main
+cd SubZero-Code
 docker compose up -d
 ```
 
 ### 🛠️ 直接架設
 
 1. 安裝 **PHP 8.x**，並啟用 `curl`、`gd`、`intl`、`mbstring`、`pdo_sqlite`、`sqlite3`。
-2. 把 `SubZero-Main/` 內的檔案複製到網站根目錄（以下例子為 `/var/www/html`）。
+2. 把 `SubZero-Code/` 內的檔案複製到網站根目錄（以下例子為 `/var/www/html`）。
 3. 讓 `db/` 與 `images/uploads/logos/` 可被網頁伺服器寫入。
 4. 加入排程工作：
 
@@ -263,7 +263,7 @@ docker compose up -d
 ## 🧪 測試
 
 ```bash
-cd SubZero-Main
+cd SubZero-Code
 php tests/run.php
 node tests/csv_export.test.js
 node tests/theme_body_classes.test.js
@@ -308,8 +308,8 @@ node tests/theme_body_classes.test.js
 
 SubZero 建立在一份關於訂閱疲勞、殭屍訂閱與學生財務脆弱性的市場分析之上。完整報告（含方法說明、各地基準、法規時間線與資料來源）已收錄於儲存庫：
 
-- 🇭🇰 **[完整研究報告（繁體中文）](./SubZero-Main/docs/research/subscription-fatigue-2026.zh.md)**
-- 🇬🇧 **[Full research report (English)](./SubZero-Main/docs/research/subscription-fatigue-2026.md)**
+- 🇭🇰 **[完整研究報告（繁體中文）](./SubZero-Code/docs/research/subscription-fatigue-2026.zh.md)**
+- 🇬🇧 **[Full research report (English)](./SubZero-Code/docs/research/subscription-fatigue-2026.md)**
 
 核心數據：
 
@@ -343,7 +343,7 @@ SubZero 建立在一份關於訂閱疲勞、殭屍訂閱與學生財務脆弱性
 
 ## 📄 授權
 
-以 **[GNU General Public License v3](./SubZero-Main/LICENSE)** 發佈。
+以 **[GNU General Public License v3](./SubZero-Code/LICENSE)** 發佈。
 
 SubZero 建基於開源的 Wallos 程式碼庫。Wallos 及其貢獻者仍是原作品的作者；本發行版本沿用同一 GPLv3 授權，也沿用同一個承諾：軟件保持開放、可檢視，並免費給予它本來要幫助的人。
 
