@@ -104,8 +104,8 @@ const staticAssets = [
     'images/icon/apple-touch-icon-152.png',
     'images/icon/apple-touch-icon.png',
     'images/screenshots/desktop.png',
-    'images/siteicons/wallos.png',
-    'images/siteicons/walloswhite.png',
+    'images/siteicons/subzero.png',
+    'images/siteicons/subzerowhite.png',
     'images/siteimages/empty.png',
     'images/siteimages/mobilenav.png',
     'images/siteimages/mobilenavdark.png',
@@ -343,11 +343,11 @@ self.addEventListener('push', function (event) {
         try {
             data = event.data.json();
         } catch (e) {
-            data = { title: 'Wallos', body: event.data.text() };
+            data = { title: 'SubZero', body: event.data.text() };
         }
     }
 
-    const title = data.title || 'Wallos';
+    const title = data.title || 'SubZero';
     const options = {
         body: data.body || '',
         icon: 'images/icon/android-chrome-192x192.png',

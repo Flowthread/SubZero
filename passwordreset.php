@@ -38,7 +38,7 @@ if (isset($_COOKIE['colorTheme'])) {
 }
 
 require_once 'includes/instance_config.php';
-$settings = wallos_get_admin_settings($db);
+$settings = subzero_get_admin_settings($db);
 if ($settings['smtp_address'] == "" || $settings['server_url'] == "") {
     header("Location: .");
     exit();
@@ -97,7 +97,7 @@ if (isset($_POST['email']) && $_POST['email'] != "" && isset($_GET['submit']) &&
         }
 
         if (!$issued) {
-            error_log('Wallos password reset: no token was issued for ' . $email
+            error_log('SubZero password reset: no token was issued for ' . $email
                 . '; any previous token was left in place: ' . $db->lastErrorMsg());
             $issueFailed = true;
         }
@@ -170,7 +170,7 @@ if (isset($_POST['password']) && $_POST['password'] != "" && isset($_POST['confi
             }
 
             if (!$passwordChanged) {
-                error_log('Wallos password reset: the password was not changed for user '
+                error_log('SubZero password reset: the password was not changed for user '
                     . $user['id'] . ': ' . $db->lastErrorMsg());
                 $hasErrorMessage = true;
             } else {
@@ -180,7 +180,7 @@ if (isset($_POST['password']) && $_POST['password'] != "" && isset($_POST['confi
                 if ($stmt !== false) {
                     $stmt->bindValue(':id', $user['id'], SQLITE3_INTEGER);
                     if ($stmt->execute() === false) {
-                        error_log('Wallos password reset: remember-me logins were not cleared: '
+                        error_log('SubZero password reset: remember-me logins were not cleared: '
                             . $db->lastErrorMsg());
                     }
                 }
@@ -196,7 +196,7 @@ if (isset($_POST['password']) && $_POST['password'] != "" && isset($_POST['confi
                     if ($stmt->execute() === false) {
                         // The password did change, so this is not a failure the
                         // user can act on, but the token now outlives its use.
-                        error_log('Wallos password reset: the used token was not cleared: '
+                        error_log('SubZero password reset: the used token was not cleared: '
                             . $db->lastErrorMsg());
                     }
                 }
@@ -222,8 +222,8 @@ if (isset($_POST['password']) && $_POST['password'] != "" && isset($_POST['confi
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="<?= $theme == "light" ? "#FFFFFF" : "#12151C" ?>" />
-    <meta name="apple-mobile-web-app-title" content="Wallos">
-    <title>Wallos - Subscription Tracker</title>
+    <meta name="apple-mobile-web-app-title" content="SubZero">
+    <title>SubZero - Subscription Tracker</title>
     <link rel="icon" type="image/png" href="images/icon/favicon.ico" sizes="16x16">
     <link rel="apple-touch-icon" href="images/icon/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="152x152" href="images/icon/apple-touch-icon-152.png">
@@ -256,11 +256,11 @@ if (isset($_POST['password']) && $_POST['password'] != "" && isset($_POST['confi
                 <h1><?= translate('auth_tagline', $i18n) ?></h1>
                 <p><?= translate('auth_tagline_sub', $i18n) ?></p>
             </div>
-            <div class="auth-brand-footer">Wallos &mdash; Subscription Tracker</div>
+            <div class="auth-brand-footer">SubZero &mdash; Subscription Tracker</div>
         </aside>
         <section class="container">
             <header>
-                <div class="logo-image" title="Wallos - Subscription Tracker">
+                <div class="logo-image" title="SubZero - Subscription Tracker">
                     <?php include "images/siteicons/svg/logo.php"; ?>
                 </div>
                 <p>

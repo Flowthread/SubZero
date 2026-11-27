@@ -32,7 +32,7 @@ function validate_frequency($value, $min = 1, $max = 366)
     return $value >= $min && $value <= $max;
 }
 
-function wallos_valid_payment_date($value)
+function subzero_valid_payment_date($value)
 {
     if (!is_string($value) || !preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $value)) {
         return false;

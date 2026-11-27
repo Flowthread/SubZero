@@ -13,7 +13,7 @@ require_once '../../includes/instance_config.php';
 $postData = file_get_contents("php://input");
 $data = json_decode($postData, true);
 
-$configuration = wallos_get_effective_admin_configuration($db);
+$configuration = subzero_get_effective_admin_configuration($db);
 
 if (isset($configuration['managed_fields']['gotify_server'])) {
     die(json_encode([

@@ -132,7 +132,7 @@ while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
                             </span>
                         </div>
                         <a class="update-banner-link"
-                            href="https://github.com/ellite/Wallos/releases/tag/<?= htmlspecialchars($latestVersion) ?>"
+                            href="https://github.com/Flowthread/SubZero/releases/tag/<?= htmlspecialchars($latestVersion) ?>"
                             target="_blank" title="<?= translate('external_url', $i18n) ?>" rel="noreferrer">
                             <?= translate('release_notes', $i18n) ?>
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>

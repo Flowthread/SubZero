@@ -1,6 +1,6 @@
 <?php
 
-$databaseFile = 'db/wallos.db';
+$databaseFile = 'db/subzero.db';
 
 $db = new SQLite3($databaseFile);
 $db->busyTimeout(5000);

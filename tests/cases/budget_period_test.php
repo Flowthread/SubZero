@@ -11,7 +11,7 @@
   purchase, which has no cycle to walk but is still money to find.
 */
 
-require_once WALLOS_ROOT . '/includes/budget_period_calculations.php';
+require_once SUBZERO_ROOT . '/includes/budget_period_calculations.php';
 
 /**
  * @return array{0: string, 1: string} The active period as [start, end].
@@ -23,7 +23,7 @@ function budget_period_range($today, $periodType, $anchorDate)
     return [$period['start']->format('Y-m-d'), $period['end']->format('Y-m-d')];
 }
 
-wallos_test('a monthly period runs from the anchor day to the day before the next one', function () {
+subzero_test('a monthly period runs from the anchor day to the day before the next one', function () {
     // Paid on the 15th, asking after payday: the window is the one the last
     // pay cheque has to cover.
     assert_same(['2026-09-15', '2026-10-14'],
@@ -41,7 +41,7 @@ wallos_test('a monthly period runs from the anchor day to the day before the nex
         'the anchor day is the first day of its period');
 });
 
-wallos_test('a monthly period clamps an anchor day the month is too short for', function () {
+subzero_test('a monthly period clamps an anchor day the month is too short for', function () {
     // February has no 31st. The period has to end on the last day it does have,
     // not roll forward into March and overlap the next one.
     assert_same(['2026-01-31', '2026-02-27'],
@@ -53,7 +53,7 @@ wallos_test('a monthly period clamps an anchor day the month is too short for', 
         'the clamped February period runs on to the day before the March anchor');
 });
 
-wallos_test('a weekly period steps in whole weeks from the anchor', function () {
+subzero_test('a weekly period steps in whole weeks from the anchor', function () {
     assert_same(['2026-09-11', '2026-09-17'],
         budget_period_range('2026-09-12', 'weekly', '2026-08-14'),
         'the weekly period is the one containing today, counted from the anchor');
@@ -63,10 +63,10 @@ wallos_test('a weekly period steps in whole weeks from the anchor', function () 
         'a fortnightly period spans fourteen days from the same anchor');
 });
 
-wallos_test('the period amount counts only what is still to be paid inside the window', function () {
-    $db = wallos_test_open_database();
-    wallos_test_create_user($db, 1, 'periods');
-    $currencyId = wallos_test_currency_id(1, 0);
+subzero_test('the period amount counts only what is still to be paid inside the window', function () {
+    $db = subzero_test_open_database();
+    subzero_test_create_user($db, 1, 'periods');
+    $currencyId = subzero_test_currency_id(1, 0);
 
     $today = new DateTime('2026-09-12');
     $period = getActiveBudgetPeriod($today, 'monthly', '2026-09-15');
@@ -95,10 +95,10 @@ wallos_test('the period amount counts only what is still to be paid inside the w
     $db->close();
 });
 
-wallos_test('a weekly subscription is counted once per due date inside the window', function () {
-    $db = wallos_test_open_database();
-    wallos_test_create_user($db, 1, 'weekly');
-    $currencyId = wallos_test_currency_id(1, 0);
+subzero_test('a weekly subscription is counted once per due date inside the window', function () {
+    $db = subzero_test_open_database();
+    subzero_test_create_user($db, 1, 'weekly');
+    $currencyId = subzero_test_currency_id(1, 0);
 
     $today = new DateTime('2026-09-01');
     $periodEnd = new DateTime('2026-09-30');
@@ -116,10 +116,10 @@ wallos_test('a weekly subscription is counted once per due date inside the windo
     $db->close();
 });
 
-wallos_test('a one-time purchase inside the window is money the period has to cover', function () {
-    $db = wallos_test_open_database();
-    wallos_test_create_user($db, 1, 'onetime');
-    $currencyId = wallos_test_currency_id(1, 0);
+subzero_test('a one-time purchase inside the window is money the period has to cover', function () {
+    $db = subzero_test_open_database();
+    subzero_test_create_user($db, 1, 'onetime');
+    $currencyId = subzero_test_currency_id(1, 0);
 
     $today = new DateTime('2026-09-12');
     $periodEnd = new DateTime('2026-10-14');
@@ -144,7 +144,7 @@ wallos_test('a one-time purchase inside the window is money the period has to co
     $db->close();
 });
 
-wallos_test('an invalid period type or anchor date falls back instead of throwing', function () {
+subzero_test('an invalid period type or anchor date falls back instead of throwing', function () {
     assert_same('monthly', sanitizeBudgetPeriodType('quarterly'),
         'an unsupported period type falls back to monthly');
 
@@ -155,9 +155,9 @@ wallos_test('an invalid period type or anchor date falls back instead of throwin
         'a malformed anchor date falls back to today');
 });
 
-wallos_test('scoping the statistics to the period is opt-in', function () {
-    $db = wallos_test_open_database();
-    wallos_test_create_user($db, 1, 'optin');
+subzero_test('scoping the statistics to the period is opt-in', function () {
+    $db = subzero_test_open_database();
+    subzero_test_create_user($db, 1, 'optin');
 
     $row = $db->querySingle('SELECT use_custom_period FROM user WHERE id = 1', true);
     // querySingle() returns false when the column does not exist, and casting
@@ -177,12 +177,12 @@ wallos_test('scoping the statistics to the period is opt-in', function () {
     $db->close();
 });
 
-wallos_test('the pay-period migration can run twice', function () {
-    $db = wallos_test_open_database();
+subzero_test('the pay-period migration can run twice', function () {
+    $db = subzero_test_open_database();
 
     // Re-running an ALTER TABLE that already applied would throw; the migration
     // guards each column on pragma_table_info, so a second run is a no-op.
-    require WALLOS_ROOT . '/migrations/000064.php';
+    require SUBZERO_ROOT . '/migrations/000064.php';
 
     foreach (['use_custom_period', 'budget_period_second_day'] as $column) {
         $row = $db->querySingle(
@@ -196,11 +196,11 @@ wallos_test('the pay-period migration can run twice', function () {
     $db->close();
 });
 
-wallos_test('only the opt-in flag lets the period take over the statistics', function () {
+subzero_test('only the opt-in flag lets the period take over the statistics', function () {
     // The views must not read $periodDiffersFromCalendarMonth directly for this
     // decision: that variable is true for nearly every migrated account.
     foreach (['stats.php', 'index.php'] as $page) {
-        $source = file_get_contents(WALLOS_ROOT . '/' . $page);
+        $source = file_get_contents(SUBZERO_ROOT . '/' . $page);
 
         assert_contains('$periodScopesStatistics', $source,
             $page . ' gates the period statistics on the opt-in');
@@ -221,12 +221,12 @@ wallos_test('only the opt-in flag lets the period take over the statistics', fun
  */
 function budget_period_run_stats($useCustomPeriod)
 {
-    $databasePath = wallos_test_database();
+    $databasePath = subzero_test_database();
 
     $db = new SQLite3($databasePath);
     $db->busyTimeout(5000);
-    wallos_test_create_user($db, 1, 'stats');
-    $currencyId = wallos_test_currency_id(1, 0);
+    subzero_test_create_user($db, 1, 'stats');
+    $currencyId = subzero_test_currency_id(1, 0);
 
     // Paid on the 15th of every month: the period runs the 15th to the 14th.
     $stmt = $db->prepare("UPDATE user SET use_custom_period = :flag,
@@ -246,7 +246,7 @@ function budget_period_run_stats($useCustomPeriod)
     $stmt->execute();
     $db->close();
 
-    $runner = WALLOS_TEST_TMP . '/stats-runner.php';
+    $runner = SUBZERO_TEST_TMP . '/stats-runner.php';
     file_put_contents($runner, <<<'RUNNER'
 <?php
 // stats_calculations.php expects a caller to have set these up.
@@ -268,12 +268,12 @@ echo json_encode([
 RUNNER);
 
     $command = escapeshellcmd(PHP_BINARY) . ' ' . escapeshellarg($runner)
-        . ' ' . escapeshellarg($databasePath) . ' ' . escapeshellarg(WALLOS_ROOT) . ' 2>/dev/null';
+        . ' ' . escapeshellarg($databasePath) . ' ' . escapeshellarg(SUBZERO_ROOT) . ' 2>/dev/null';
 
     return json_decode(shell_exec($command), true);
 }
 
-wallos_test('the statistics follow the calendar month until the period is switched on', function () {
+subzero_test('the statistics follow the calendar month until the period is switched on', function () {
     $off = budget_period_run_stats(false);
     assert_true(is_array($off), 'the statistics ran with the opt-in off');
     assert_true($off['periodDiffersFromCalendarMonth'],
@@ -292,7 +292,7 @@ wallos_test('the statistics follow the calendar month until the period is switch
         'the period amount picks up the payment due inside the window');
 });
 
-wallos_test('the settings warning fires exactly when the period is a calendar month', function () {
+subzero_test('the settings warning fires exactly when the period is a calendar month', function () {
     // settings.php decides with getActiveBudgetPeriod(); settings.js uses the
     // shortcut "monthly and anchored on the 1st" so it can react before a save.
     // The two must agree, or the note contradicts what the pages do.
@@ -334,10 +334,10 @@ wallos_test('the settings warning fires exactly when the period is a calendar mo
         'an anchor on the 1st really does produce a calendar month');
 });
 
-wallos_test('the settings page and its script keep the warning in step', function () {
-    $page = file_get_contents(WALLOS_ROOT . '/settings.php');
-    $script = file_get_contents(WALLOS_ROOT . '/scripts/settings.js');
-    $styles = file_get_contents(WALLOS_ROOT . '/styles/styles.css');
+subzero_test('the settings page and its script keep the warning in step', function () {
+    $page = file_get_contents(SUBZERO_ROOT . '/settings.php');
+    $script = file_get_contents(SUBZERO_ROOT . '/scripts/settings.js');
+    $styles = file_get_contents(SUBZERO_ROOT . '/styles/styles.css');
 
     assert_contains('id="customPeriodWarning"', $page,
         'the settings page renders the warning element');
@@ -365,7 +365,7 @@ wallos_test('the settings page and its script keep the warning in step', functio
         'the hidden attribute actually hides the note');
 });
 
-wallos_test('a semi-monthly period covers the month without gaps or overlaps', function () {
+subzero_test('a semi-monthly period covers the month without gaps or overlaps', function () {
     // Paid on the 15th and the last day: two periods per month, meeting exactly.
     $cases = [
         ['2026-03-01', '2026-02-28', '2026-03-14'],
@@ -388,7 +388,7 @@ wallos_test('a semi-monthly period covers the month without gaps or overlaps', f
         'paid 1st and 16th, on the 16th');
 });
 
-wallos_test('a semi-monthly period survives any pair of paydays', function () {
+subzero_test('a semi-monthly period survives any pair of paydays', function () {
     // Clamping can collide two paydays onto the same date (the 30th and the
     // 31st are both the 28th in February). The period must still be a real
     // window that contains today, never empty and never inverted.
@@ -419,7 +419,7 @@ wallos_test('a semi-monthly period survives any pair of paydays', function () {
         'every payday pair yields a window containing today: ' . implode(' | ', array_slice($problems, 0, 5)));
 });
 
-wallos_test('an out-of-range second payday falls back instead of breaking the period', function () {
+subzero_test('an out-of-range second payday falls back instead of breaking the period', function () {
     assert_same(16, sanitizeBudgetSecondDay(0), 'day zero falls back');
     assert_same(16, sanitizeBudgetSecondDay(32), 'day 32 falls back');
     assert_same(16, sanitizeBudgetSecondDay('nonsense'), 'a non-number falls back');
@@ -427,7 +427,7 @@ wallos_test('an out-of-range second payday falls back instead of breaking the pe
     assert_same('semimonthly', sanitizeBudgetPeriodType('semimonthly'), 'the new type is allowed');
 });
 
-wallos_test('the calendar walks occurrences with the shared helper, not strtotime', function () {
+subzero_test('the calendar walks occurrences with the shared helper, not strtotime', function () {
     // strtotime('+1 months') overflows a month-end date: from 31 Aug it lands on
     // 1 Oct, skipping September and then drifting to the 1st for good. The
     // calendar used to page through dates that way.
@@ -448,7 +448,7 @@ wallos_test('the calendar walks occurrences with the shared helper, not strtotim
     assert_same(['2026-08-31', '2026-09-30', '2026-10-31', '2026-11-30', '2026-12-31'], $dates,
         'a month-end subscription bills at each month end');
 
-    $calendar = file_get_contents(WALLOS_ROOT . '/calendar.php');
+    $calendar = file_get_contents(SUBZERO_ROOT . '/calendar.php');
     assert_contains('getSubscriptionOccurrencesInRange', $calendar,
         'the calendar uses the shared helper');
     assert_not_contains('months", $date)', $calendar,

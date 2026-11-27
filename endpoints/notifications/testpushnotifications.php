@@ -39,11 +39,11 @@ if ($vapidKeys === false) {
     ]));
 }
 
-$adminSettings = wallos_get_admin_settings($db);
-$subject = !empty($adminSettings['from_email']) ? 'mailto:' . $adminSettings['from_email'] : 'mailto:wallos@wallosapp.com';
+$adminSettings = subzero_get_admin_settings($db);
+$subject = !empty($adminSettings['from_email']) ? 'mailto:' . $adminSettings['from_email'] : 'mailto:subzero@example.com';
 
 $payload = json_encode([
-    'title' => translate('wallos_notification', $i18n),
+    'title' => translate('subzero_notification', $i18n),
     'body' => translate('test_notification', $i18n),
 ]);
 

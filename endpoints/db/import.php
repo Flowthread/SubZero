@@ -86,10 +86,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]));
             }
 
-            if (file_exists('../../.tmp/restore/wallos.db')) {
+            if (file_exists('../../.tmp/restore/subzero.db')) {
                 $db->close();
 
-                if (file_exists('../../db/wallos.db') && !unlink('../../db/wallos.db')) {
+                if (file_exists('../../db/subzero.db') && !unlink('../../db/subzero.db')) {
                     emptyRestoreFolder();
                     die(json_encode([
                         "success" => false,
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ]));
                 }
 
-                if (!rename('../../.tmp/restore/wallos.db', '../../db/wallos.db')) {
+                if (!rename('../../.tmp/restore/subzero.db', '../../db/subzero.db')) {
                     emptyRestoreFolder();
                     die(json_encode([
                         "success" => false,
@@ -142,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     unlink($setupTokenFile);
                 }
 
-                $db = new SQLite3('../../db/wallos.db');
+                $db = new SQLite3('../../db/subzero.db');
                 $db->busyTimeout(5000);
                 ob_start();
                 require_once __DIR__ . '/../../includes/run_migrations.php';
@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 die(json_encode([
                     "success" => false,
-                    "message" => "wallos.db does not exist in the backup file"
+                    "message" => "subzero.db does not exist in the backup file"
                 ]));
             }
 

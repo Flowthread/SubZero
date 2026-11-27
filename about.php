@@ -1,11 +1,11 @@
 <?php
 require_once 'includes/header.php';
 
-$wallosIsUpToDate = true;
+$subzeroIsUpToDate = true;
 if (!is_null($settings['latest_version'])) {
     $latestVersion = $settings['latest_version'];
     if (version_compare($version, $latestVersion) == -1) {
-        $wallosIsUpToDate = false;
+        $subzeroIsUpToDate = false;
     }
 }
 ?>
@@ -19,17 +19,17 @@ if (!is_null($settings['latest_version'])) {
         <div class="credits-list">
             <div>
                 <h3>
-                    Wallos <?= $version ?> <?= $demoMode ? "Demo" : "" ?>
+                    SubZero <?= $version ?> <?= $demoMode ? "Demo" : "" ?>
                 </h3>
                 <span>
                     <?= translate('release_notes', $i18n) ?>
-                    <a href="https://github.com/ellite/Wallos/releases/tag/<?= $version ?>" target="_blank"
+                    <a href="https://github.com/Flowthread/SubZero/releases/tag/<?= $version ?>" target="_blank"
                         title="<?= translate('external_url', $i18n) ?>" rel="noreferrer">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                 </span>
             </div>
-            <?php if (!$wallosIsUpToDate): ?>
+            <?php if (!$subzeroIsUpToDate): ?>
                 <div class="update-available">
                     <h3>
                         <i class="fa-solid fa-info-circle"></i>
@@ -37,7 +37,7 @@ if (!is_null($settings['latest_version'])) {
                     </h3>
                     <span>
                         <?= translate('release_notes', $i18n) ?>
-                        <a href="https://github.com/ellite/Wallos/releases/tag/<?= $latestVersion ?>" target="_blank"
+                        <a href="https://github.com/Flowthread/SubZero/releases/tag/<?= $latestVersion ?>" target="_blank"
                             title="<?= translate('external_url', $i18n) ?>" rel="noreferrer">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
@@ -58,7 +58,7 @@ if (!is_null($settings['latest_version'])) {
                 <h3><?= translate('issues_and_requests', $i18n) ?></h3>
                 <span>
                     GitHub
-                    <a href="https://github.com/ellite/Wallos/issues" target="_blank"
+                    <a href="https://github.com/Flowthread/SubZero/issues" target="_blank"
                         title="<?= translate('external_url', $i18n) ?>" rel="noreferrer">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>

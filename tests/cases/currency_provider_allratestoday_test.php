@@ -38,7 +38,7 @@ function allratestoday_http_get($url, $context)
     return array_shift($GLOBALS['allratestoday_test_answers']);
 }
 
-require_once WALLOS_ROOT . '/includes/allratestoday.php';
+require_once SUBZERO_ROOT . '/includes/allratestoday.php';
 
 /**
  * Queues one provider answer and forgets the requests made so far.
@@ -69,7 +69,7 @@ function allratestoday_asked()
  */
 function allratestoday_source($path)
 {
-    return file_get_contents(WALLOS_ROOT . '/' . $path);
+    return file_get_contents(SUBZERO_ROOT . '/' . $path);
 }
 
 /**
@@ -90,7 +90,7 @@ function allratestoday_fetch_paths()
 define('ALLRATESTODAY_TEST_BODY', '{"result":"success","base_code":"CHF","date":"2026-10-28",'
     . '"rates":{"CHF":1,"EUR":1.0814318,"USD":1.2541}}');
 
-wallos_test('the answer is a rates object cut down to the codes in the account', function () {
+subzero_test('the answer is a rates object cut down to the codes in the account', function () {
     allratestoday_expect(ALLRATESTODAY_TEST_BODY, 200);
     $answer = allratestoday_latest_rates('chf', 'EUR,CHF');
 
@@ -101,7 +101,7 @@ wallos_test('the answer is a rates object cut down to the codes in the account',
     assert_same([], $answer['held'] ?? null, 'and nothing was held back');
 });
 
-wallos_test('a code the table does not carry is held, not failed', function () {
+subzero_test('a code the table does not carry is held, not failed', function () {
     allratestoday_expect(ALLRATESTODAY_TEST_BODY, 200);
     $answer = allratestoday_latest_rates('CHF', 'EUR,BTC,XX!');
 
@@ -111,7 +111,7 @@ wallos_test('a code the table does not carry is held, not failed', function () {
         . ' kept the rate they had');
 });
 
-wallos_test('an error body is a refusal, not a refresh that stored nothing', function () {
+subzero_test('an error body is a refusal, not a refresh that stored nothing', function () {
     // Measured 2026-10-29: base=BTC answers 404 with this shape.
     $body = '{"result":"error","error-type":"unsupported-code","message":"BTC is not in the ECB reference table."}';
 
@@ -129,7 +129,7 @@ wallos_test('an error body is a refusal, not a refresh that stored nothing', fun
         'and carries the provider\'s own wording');
 });
 
-wallos_test('no response at all is reported as unreachable', function () {
+subzero_test('no response at all is reported as unreachable', function () {
     allratestoday_expect(false, null);
     $answer = allratestoday_latest_rates('CHF', 'EUR');
 
@@ -137,7 +137,7 @@ wallos_test('no response at all is reported as unreachable', function () {
         'no response at all is a network problem, not a base the provider will not price');
 });
 
-wallos_test('nothing is sent when no code in the account can be asked about', function () {
+subzero_test('nothing is sent when no code in the account can be asked about', function () {
     allratestoday_expect(ALLRATESTODAY_TEST_BODY, 200);
     $answer = allratestoday_latest_rates('CHF', 'XX!,TOOLONG');
 
@@ -145,7 +145,7 @@ wallos_test('nothing is sent when no code in the account can be asked about', fu
     assert_contains('XX!, TOOLONG', $answer['message'] ?? '', 'and the codes are named');
 });
 
-wallos_test('every fetch path offers the provider through the shared helper', function () {
+subzero_test('every fetch path offers the provider through the shared helper', function () {
     foreach (allratestoday_fetch_paths() as $path) {
         $source = allratestoday_source($path);
 
@@ -163,7 +163,7 @@ wallos_test('every fetch path offers the provider through the shared helper', fu
         'the helper asks the keyless ECB endpoint');
 });
 
-wallos_test('both save endpoints treat provider 3 as keyless and store it', function () {
+subzero_test('both save endpoints treat provider 3 as keyless and store it', function () {
     foreach ([
         'endpoints/currency/fixer_api_key.php' => 'if ($provider == 2 || $provider == 3) {',
         'api/fixer/set_fixer.php' => 'if ($provider === 2 || $provider === 3) {',
@@ -181,7 +181,7 @@ wallos_test('both save endpoints treat provider 3 as keyless and store it', func
         'the REST endpoint accepts provider 3');
 });
 
-wallos_test('the second keyless provider is offered and named', function () {
+subzero_test('the second keyless provider is offered and named', function () {
     assert_contains('<option value="3"', allratestoday_source('settings.php'),
         'the settings page offers the fourth provider');
     assert_contains('allratestoday.com', allratestoday_source('settings.php'), 'and says which one it is');

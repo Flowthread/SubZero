@@ -13,7 +13,7 @@ require_once '../../includes/instance_config.php';
 $postData = file_get_contents("php://input");
 $data = json_decode($postData, true);
 
-$configuration = wallos_get_effective_admin_configuration($db);
+$configuration = subzero_get_effective_admin_configuration($db);
 
 // A token the environment owns is not editable here, the same way the SMTP
 // password is not: the page shows it as managed, and a posted value for it is

@@ -53,13 +53,13 @@ textarea {
 
 header .logo-image {
   height: 80px;
-  width: 215px;
+  width: 246px;
   margin: 0px auto;
 }
 
 header .logo-image svg {
   height: 80px;
-  width: 215px;
+  width: 246px;
 }
 
 .container > .message {
@@ -585,7 +585,7 @@ input[type="checkbox"]:checked+label::after {
     }
 
     .auth-brand-logo svg {
-        width: 190px;
+        width: 215px;
         height: 71px;
     }
 

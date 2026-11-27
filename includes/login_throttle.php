@@ -13,18 +13,18 @@
   makes the per-address limit shared by every client behind it.
 */
 
-const WALLOS_LOGIN_WINDOW_SECONDS = 900;
-const WALLOS_LOGIN_MAX_PER_USERNAME = 5;
-const WALLOS_LOGIN_MAX_PER_ADDRESS = 20;
+const SUBZERO_LOGIN_WINDOW_SECONDS = 900;
+const SUBZERO_LOGIN_MAX_PER_USERNAME = 5;
+const SUBZERO_LOGIN_MAX_PER_ADDRESS = 20;
 
-function wallos_login_client_ip()
+function subzero_login_client_ip()
 {
     return (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 }
 
-function wallos_login_is_throttled($db, $username, $ip)
+function subzero_login_is_throttled($db, $username, $ip)
 {
-    $since = time() - WALLOS_LOGIN_WINDOW_SECONDS;
+    $since = time() - SUBZERO_LOGIN_WINDOW_SECONDS;
 
     $stmt = $db->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip = :ip AND attempted_at > :since');
     if ($stmt === false) {
@@ -34,7 +34,7 @@ function wallos_login_is_throttled($db, $username, $ip)
     $stmt->bindValue(':since', $since, SQLITE3_INTEGER);
     $result = $stmt->execute();
     $row = $result ? $result->fetchArray(SQLITE3_NUM) : false;
-    if ($row && (int) $row[0] >= WALLOS_LOGIN_MAX_PER_ADDRESS) {
+    if ($row && (int) $row[0] >= SUBZERO_LOGIN_MAX_PER_ADDRESS) {
         return true;
     }
 
@@ -45,10 +45,10 @@ function wallos_login_is_throttled($db, $username, $ip)
     $result = $stmt->execute();
     $row = $result ? $result->fetchArray(SQLITE3_NUM) : false;
 
-    return $row && (int) $row[0] >= WALLOS_LOGIN_MAX_PER_USERNAME;
+    return $row && (int) $row[0] >= SUBZERO_LOGIN_MAX_PER_USERNAME;
 }
 
-function wallos_login_record_failure($db, $username, $ip)
+function subzero_login_record_failure($db, $username, $ip)
 {
     $stmt = $db->prepare('INSERT INTO login_attempts (username, ip, attempted_at) VALUES (:username, :ip, :at)');
     if ($stmt === false) {
@@ -64,7 +64,7 @@ function wallos_login_record_failure($db, $username, $ip)
     $prune->execute();
 }
 
-function wallos_login_clear_failures($db, $username, $ip)
+function subzero_login_clear_failures($db, $username, $ip)
 {
     $stmt = $db->prepare('DELETE FROM login_attempts WHERE ip = :ip AND username = :username');
     if ($stmt === false) {

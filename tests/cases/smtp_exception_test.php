@@ -1,9 +1,9 @@
 <?php
-namespace WallosSmtpTest;
+namespace SubZeroSmtpTest;
 
-require_once WALLOS_ROOT . '/libs/PHPMailer/Exception.php';
-require_once WALLOS_ROOT . '/libs/PHPMailer/PHPMailer.php';
-require_once WALLOS_ROOT . '/libs/PHPMailer/SMTP.php';
+require_once SUBZERO_ROOT . '/libs/PHPMailer/Exception.php';
+require_once SUBZERO_ROOT . '/libs/PHPMailer/PHPMailer.php';
+require_once SUBZERO_ROOT . '/libs/PHPMailer/SMTP.php';
 
 class UnavailableSmtp extends \PHPMailer\PHPMailer\SMTP
 {
@@ -50,13 +50,13 @@ class Database
 function validate_smtp_host(...$args) { return true; }
 function buildNotificationMessage(...$args) { return 'Renewal reminder'; }
 function mb_convert_encoding($value, ...$args) { return $value; }
-function error_log($message) { $GLOBALS['wallos_smtp_logs'][] = $message; }
+function error_log($message) { $GLOBALS['subzero_smtp_logs'][] = $message; }
 function curl_init($url = null) { return $url; }
 function curl_setopt(...$args) { return true; }
 function curl_getinfo(...$args) { return 200; }
 function curl_exec($url)
 {
-    $GLOBALS['wallos_smtp_requests'][] = $url;
+    $GLOBALS['subzero_smtp_requests'][] = $url;
     return '{"code":200}';
 }
 
@@ -68,7 +68,7 @@ function translate($key, $i18n)
 
 function dispatch($mode, $invalidSender = false)
 {
-    $source = file_get_contents(WALLOS_ROOT . '/endpoints/cronjobs/sendnotifications.php');
+    $source = file_get_contents(SUBZERO_ROOT . '/endpoints/cronjobs/sendnotifications.php');
     $start = strpos($source, '// Email notifications if enabled');
     // Use the outer "nothing to notify" branch as the dispatch boundary.
     $end = strrpos($source, '        } else {');
@@ -91,7 +91,7 @@ function dispatch($mode, $invalidSender = false)
     $sendPeriodStartSummaryOnly = false;
     $email = ['smtpAddress' => 'smtp.example.com', 'smtpPort' => 587,
         'smtpUsername' => 'user', 'smtpPassword' => 'secret', 'encryption' => 'none',
-        'fromEmail' => $invalidSender ? 'invalid' : 'wallos@example.com', 'otherEmails' => 'cc@example.com'];
+        'fromEmail' => $invalidSender ? 'invalid' : 'subzero@example.com', 'otherEmails' => 'cc@example.com'];
     $telegram = ['botToken' => 'secret', 'chatId' => '123'];
     $pushplus = ['token' => 'secret'];
     $emailNotificationsEnabled = $telegramNotificationsEnabled = $pushplusNotificationsEnabled = true;
@@ -100,10 +100,10 @@ function dispatch($mode, $invalidSender = false)
     $serverchanNotificationsEnabled = $pushNotificationsEnabled = false;
     Mail::$mode = $mode;
     Mail::$attempts = 0;
-    $GLOBALS['wallos_smtp_logs'] = $GLOBALS['wallos_smtp_requests'] = [];
+    $GLOBALS['subzero_smtp_logs'] = $GLOBALS['subzero_smtp_requests'] = [];
     ob_start();
     try {
-        eval('namespace WallosSmtpTest; use WallosSmtpTest\Mail as PHPMailer; use PHPMailer\PHPMailer\Exception; ' . $dispatch);
+        eval('namespace SubZeroSmtpTest; use SubZeroSmtpTest\Mail as PHPMailer; use PHPMailer\PHPMailer\Exception; ' . $dispatch);
         return ob_get_contents();
     } finally {
         ob_end_clean();
@@ -111,14 +111,14 @@ function dispatch($mode, $invalidSender = false)
 }
 
 foreach (['throw', 'unavailable SMTP', 'false', 'success', 'invalid sender'] as $mode) {
-    wallos_test('SMTP isolation: ' . $mode, function () use ($mode) {
+    subzero_test('SMTP isolation: ' . $mode, function () use ($mode) {
         $output = dispatch($mode, $mode === 'invalid sender');
         assert_same($mode === 'invalid sender' ? 0 : 2, Mail::$attempts, 'each payer is processed');
-        assert_same(4, count($GLOBALS['wallos_smtp_requests']), 'Telegram and PushPlus each send for both payers');
+        assert_same(4, count($GLOBALS['subzero_smtp_requests']), 'Telegram and PushPlus each send for both payers');
         assert_contains('Telegram Notifications sent', $output, 'Telegram runs after email');
         assert_contains('PushPlus Notifications sent successfully', $output, 'later channels run after email');
         assert_same($mode === 'success' ? [] : array_fill(0, 2, 'Email notification failed for user 42.'),
-            $GLOBALS['wallos_smtp_logs'], 'failures are logged without transport details');
+            $GLOBALS['subzero_smtp_logs'], 'failures are logged without transport details');
         assert_same(false, strpos($output, 'secret'), 'output does not expose secrets');
         assert_same($mode === 'success' ? 2 : 0, substr_count($output, 'Email Notifications sent<br />'),
             'successful email output is preserved');

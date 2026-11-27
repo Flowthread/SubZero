@@ -13,7 +13,7 @@ if (!isset($data["token"]) || $data["token"] == "") {
     echo json_encode($response);
 } else {
     // Set the message parameters
-    $title = translate('wallos_notification', $i18n);
+    $title = translate('subzero_notification', $i18n);
     $message = translate('test_notification', $i18n);
 
     $token = $data["token"];

@@ -77,7 +77,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
         $email['encryption'] = $row["encryption"];
         $email['smtpUsername'] = $row["smtp_username"];
         $email['smtpPassword'] = $row["smtp_password"];
-        $email['fromEmail'] = $row["from_email"] ? $row["from_email"] : "wallos@wallosapp.com";
+        $email['fromEmail'] = $row["from_email"] ? $row["from_email"] : "subzero@example.com";
         $email['otherEmails'] = $row["other_emails"];
     }
 
@@ -107,7 +107,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
         // The instance server when this account has none of its own. Resolved
         // here, before the SSRF check below reads the address. The token stays
         // the account's own.
-        $gotify['serverUrl'] = wallos_gotify_server($db, $row["url"]);
+        $gotify['serverUrl'] = subzero_gotify_server($db, $row["url"]);
         $gotify['appToken'] = $row["token"];
         $gotify['ignore_ssl'] = $row["ignore_ssl"];
     }
@@ -121,7 +121,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
     if ($row = $result->fetchArray(SQLITE3_ASSOC)) {
         $telegramNotificationsEnabled = $row['enabled'];
         // The instance bot when this account has no token of its own.
-        $telegram['botToken'] = wallos_telegram_bot_token($db, $row["bot_token"]);
+        $telegram['botToken'] = subzero_telegram_bot_token($db, $row["bot_token"]);
         $telegram['chatId'] = $row["chat_id"];
     }
 
@@ -136,7 +136,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
         $pushover['user_key'] = $row["user_key"];
         // The instance application when this account has no token of its own.
         // The user key stays the account's own.
-        $pushover['token'] = wallos_pushover_token($db, $row["token"]);
+        $pushover['token'] = subzero_pushover_token($db, $row["token"]);
     }
 
     // Check if Ntfy notifications are enabled and get the settings
@@ -149,7 +149,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
         $ntfyNotificationsEnabled = $row['enabled'];
         // The instance server when this account has none of its own. Resolved
         // here, before the SSRF check below reads the host.
-        $ntfySettings = wallos_ntfy_settings($db, $row["host"], $row["headers"]);
+        $ntfySettings = subzero_ntfy_settings($db, $row["host"], $row["headers"]);
         $ntfy['host'] = $ntfySettings['host'];
         $ntfy['topic'] = $row["topic"];
         $ntfy['headers'] = $ntfySettings['headers'];
@@ -317,7 +317,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
                         $emailaddress = !empty($user['email']) ? $user['email'] : $defaultEmail;
                         $name = !empty($user['name']) ? $user['name'] : $defaultName;
 
-                        $mail->setFrom($email['fromEmail'], 'Wallos App');
+                        $mail->setFrom($email['fromEmail'], 'SubZero App');
                         $mail->addAddress($emailaddress, $name);
 
                         if (!empty($email['otherEmails'])) {
@@ -334,7 +334,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
                             }
                         }
 
-                        $mail->Subject = translate('wallos_cancellation_notification', $i18n);
+                        $mail->Subject = translate('subzero_cancellation_notification', $i18n);
                         $mail->Body = $message;
 
                         if ($mail->send()) {
@@ -359,7 +359,7 @@ while ($userToNotify = $usersToNotify->fetchArray(SQLITE3_ASSOC)) {
                         $result = $stmt->execute();
                         $user = $result->fetchArray(SQLITE3_ASSOC);
 
-                        $title = translate('wallos_notification', $i18n);
+                        $title = translate('subzero_notification', $i18n);
 
                         $message = buildCancellationMessage($user['name'] ?? '', $perUser);
 

@@ -29,7 +29,7 @@ $result = $stmt->execute();
 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
     $subscriptionId = $row['id'];
     try {
-        $nextPaymentDate = wallos_advance_payment($row['next_payment'], $row['frequency'], $row['cycle'], $currentDate);
+        $nextPaymentDate = subzero_advance_payment($row['next_payment'], $row['frequency'], $row['cycle'], $currentDate);
     // Update the subscription's next_payment date
     $updateQuery = "UPDATE subscriptions SET next_payment = :nextPaymentDate WHERE id = :subscriptionId";
     $updateStmt = $db->prepare($updateQuery);

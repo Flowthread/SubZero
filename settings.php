@@ -446,19 +446,19 @@ $upcomingPaymentsLimit = normalize_upcoming_payments_limit($settings['upcoming_p
 
     // Whether this installation runs an ntfy server of its own, so the page can
     // say that leaving the field empty is a choice rather than an omission.
-    $instanceNtfyServer = trim((string) (wallos_get_admin_settings($db)['ntfy_server'] ?? ''));
+    $instanceNtfyServer = trim((string) (subzero_get_admin_settings($db)['ntfy_server'] ?? ''));
 
     // Whether this installation runs a Telegram bot of its own, so the page can
     // say that leaving the token empty is a choice rather than an omission.
-    $instanceTelegramBot = trim((string) (wallos_get_admin_settings($db)['telegram_bot_token'] ?? ''));
+    $instanceTelegramBot = trim((string) (subzero_get_admin_settings($db)['telegram_bot_token'] ?? ''));
 
     // Whether this installation runs a Gotify server of its own, so the page can
     // say that leaving the field empty is a choice rather than an omission.
-    $instanceGotifyServer = trim((string) (wallos_get_admin_settings($db)['gotify_server'] ?? ''));
+    $instanceGotifyServer = trim((string) (subzero_get_admin_settings($db)['gotify_server'] ?? ''));
 
     // Whether this installation runs a Pushover application of its own, so the
     // page can say that leaving the field empty is a choice.
-    $instancePushoverToken = trim((string) (wallos_get_admin_settings($db)['pushover_token'] ?? ''));
+    $instancePushoverToken = trim((string) (subzero_get_admin_settings($db)['pushover_token'] ?? ''));
 
     // Push notifications
     $sql = "SELECT * FROM push_notifications WHERE user_id = :userId LIMIT 1";

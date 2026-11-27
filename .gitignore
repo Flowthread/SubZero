@@ -1,7 +1,7 @@
 /db/*
-!/db/wallos.empty.db
+!/db/subzero.empty.db
 /images/uploads/logos/*
-!/images/uploads/logos/wallos.png
+!/images/uploads/logos/subzero.png
 .DS_Store
 .idea/
 .vscode/

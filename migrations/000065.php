@@ -8,7 +8,7 @@
 // anybody who has started a chat with it, so one bot serves every account on
 // an installation; what is personal is the chat id, which stays on each user's
 // own row. Before this, everybody in a household had to create a bot of their
-// own through BotFather and paste its token into Wallos.
+// own through BotFather and paste its token into SubZero.
 //
 // Empty means what it has always meant: no instance bot, and a user's own
 // token is the only one there is.

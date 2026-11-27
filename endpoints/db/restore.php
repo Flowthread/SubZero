@@ -66,15 +66,15 @@ if (isset($_FILES['file'])) {
             ]));
         }
 
-        if (file_exists('../../.tmp/restore/wallos.db')) {
+        if (file_exists('../../.tmp/restore/subzero.db')) {
             $db->close();
 
-            if (file_exists('../../db/wallos.db')) {
-                unlink('../../db/wallos.db');
+            if (file_exists('../../db/subzero.db')) {
+                unlink('../../db/subzero.db');
             }
-            rename('../../.tmp/restore/wallos.db', '../../db/wallos.db');
+            rename('../../.tmp/restore/subzero.db', '../../db/subzero.db');
 
-            $db = new SQLite3('../../db/wallos.db');
+            $db = new SQLite3('../../db/subzero.db');
             $db->busyTimeout(5000);
             ob_start();
             require_once __DIR__ . '/../../includes/run_migrations.php';
@@ -122,7 +122,7 @@ if (isset($_FILES['file'])) {
 
             die(json_encode([
                 "success" => false,
-                "message" => "wallos.db does not exist in the backup file"
+                "message" => "subzero.db does not exist in the backup file"
             ]));
         }
 

@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover any security vulnerabilities in this project, please report them to the developer by emailing [wallos@henrique.pt](mailto:wallos@henrique.pt). I appreciate your help in keeping the project secure.
+If you discover any security vulnerabilities in this project, please report them to the developer by emailing [subzero@henrique.pt](mailto:subzero@henrique.pt). I appreciate your help in keeping the project secure.
 
 ## Supported Versions
 
@@ -23,7 +23,7 @@ What is being done currenty:
 
 ## Reporting a Security Concern
 
-If you have any security concerns or questions regarding the security of this project, please contact the developer at [wallos@henrique.pt](mailto:wallos@henrique.pt).
+If you have any security concerns or questions regarding the security of this project, please contact the developer at [subzero@henrique.pt](mailto:subzero@henrique.pt).
 
 ## Responsible Disclosure
 

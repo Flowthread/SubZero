@@ -1,7 +1,7 @@
 <?php
-require_once WALLOS_ROOT . '/includes/payment_schedule.php';
+require_once SUBZERO_ROOT . '/includes/payment_schedule.php';
 
-wallos_test('payment schedules reject coerced frequency and cycle values', function () {
+subzero_test('payment schedules reject coerced frequency and cycle values', function () {
     foreach (['0.0', '0', 0, '-1', ' 0', '+0', '0e0', 'abc', '', 367, [], true, 1.0, null] as $value) {
         assert_same(false, validate_frequency($value), 'invalid frequency rejected');
     }
@@ -9,28 +9,28 @@ wallos_test('payment schedules reject coerced frequency and cycle values', funct
         assert_true(validate_frequency($value) && validate_frequency((string)$value), 'valid integer accepted');
     }
     foreach (['2026-02-30', 'yesterday', '', '2026-1-01'] as $date) {
-        assert_same(false, wallos_valid_payment_date($date), 'invalid date rejected');
+        assert_same(false, subzero_valid_payment_date($date), 'invalid date rejected');
     }
 });
 
-wallos_test('payment catch-up terminates and manual renewal advances future dates', function () {
+subzero_test('payment catch-up terminates and manual renewal advances future dates', function () {
     $now = new DateTime('2026-11-17');
     foreach ([[0, 1, '2020-01-01'], [-1, 1, '2020-01-01'], [1, 5, '2020-01-01'], [1, 1, 'invalid'], [1, 1, '0001-01-01']] as [$frequency, $cycle, $date]) {
         $rejected = false;
-        try { wallos_advance_payment($date, $frequency, $cycle, $now); }
+        try { subzero_advance_payment($date, $frequency, $cycle, $now); }
         catch (Throwable $e) { $rejected = true; }
         assert_true($rejected, 'unsafe schedule rejected');
     }
-    assert_same('2026-11-17', wallos_advance_payment('2026-11-15', 1, 1, $now)->format('Y-m-d'), 'payment date');
-    assert_same('2026-12-19', wallos_advance_payment('2026-12-18', 1, 1, $now, true)->format('Y-m-d'), 'payment date');
+    assert_same('2026-11-17', subzero_advance_payment('2026-11-15', 1, 1, $now)->format('Y-m-d'), 'payment date');
+    assert_same('2026-12-19', subzero_advance_payment('2026-12-18', 1, 1, $now, true)->format('Y-m-d'), 'payment date');
 });
 
-wallos_test('payment cron isolates poisoned rows and records completion', function () {
+subzero_test('payment cron isolates poisoned rows and records completion', function () {
     $db = new SQLite3(':memory:');
     $db->exec('CREATE TABLE subscriptions (id INTEGER PRIMARY KEY, next_payment TEXT, frequency INTEGER, cycle INTEGER, auto_renew INTEGER DEFAULT 1, inactive INTEGER DEFAULT 0)');
     $db->exec('CREATE TABLE last_update_next_payment_date (date TEXT)');
     $db->exec("INSERT INTO subscriptions (id,next_payment,frequency,cycle) VALUES (1,'2026-11-01',1,1),(2,'2026-11-01',0,1),(3,'2026-11-01',-1,1),(4,'2026-11-01',1,5),(5,'0000-invalid',1,1),(6,'2026-11-01',1,1)");
-    $source = file_get_contents(WALLOS_ROOT . '/endpoints/cronjobs/updatenextpayment.php');
+    $source = file_get_contents(SUBZERO_ROOT . '/endpoints/cronjobs/updatenextpayment.php');
     $start = strpos($source, '$query = "SELECT id, next_payment');
     $end = strpos($source, 'echo "Updated next payment dates"');
     $currentDate = new DateTime('2026-11-17');
@@ -42,19 +42,19 @@ wallos_test('payment cron isolates poisoned rows and records completion', functi
     assert_same('2026-11-17', $db->querySingle('SELECT date FROM last_update_next_payment_date'), 'completion recorded');
 });
 
-wallos_test('payment migration repairs legacy data idempotently', function () {
+subzero_test('payment migration repairs legacy data idempotently', function () {
     $db = new SQLite3(':memory:');
     $db->exec('CREATE TABLE subscriptions (frequency INTEGER, cycle INTEGER, auto_renew INTEGER)');
     $db->exec('INSERT INTO subscriptions VALUES (NULL,1,1),(0,1,1),(-1,1,1),(2,5,1),(366,4,1)');
-    include WALLOS_ROOT . '/migrations/000069.php';
-    include WALLOS_ROOT . '/migrations/000069.php';
+    include SUBZERO_ROOT . '/migrations/000069.php';
+    include SUBZERO_ROOT . '/migrations/000069.php';
     assert_same(0, $db->querySingle('SELECT COUNT(*) FROM subscriptions WHERE frequency IS NULL OR frequency < 1 OR (cycle = 5 AND auto_renew = 1)'), 'legacy rows repaired');
     assert_same(366, $db->querySingle('SELECT frequency FROM subscriptions WHERE cycle = 4'), 'valid frequency preserved');
 });
 
-wallos_test('all monthly price calculators tolerate nonpositive frequencies', function () {
+subzero_test('all monthly price calculators tolerate nonpositive frequencies', function () {
     foreach (['includes/stats_calculations.php', 'includes/list_subscriptions.php', 'endpoints/cronjobs/storetotalyearlycost.php', 'endpoints/cronjobs/generaterecommendations.php', 'endpoints/ai/generate_recommendations.php'] as $file) {
-        $source = file_get_contents(WALLOS_ROOT . '/' . $file);
+        $source = file_get_contents(SUBZERO_ROOT . '/' . $file);
         $start = strpos($source, 'function getPricePerMonth(');
         $end = strpos($source, "\n}", $start) + 2;
         $function = str_replace('function getPricePerMonth', 'return function', substr($source, $start, $end - $start));
@@ -67,8 +67,8 @@ wallos_test('all monthly price calculators tolerate nonpositive frequencies', fu
     }
 });
 
-wallos_test('monthly cost skips poisoned schedules and counts one-time purchases once', function () {
-    $source = file_get_contents(WALLOS_ROOT . '/api/subscriptions/get_monthly_cost.php');
+subzero_test('monthly cost skips poisoned schedules and counts one-time purchases once', function () {
+    $source = file_get_contents(SUBZERO_ROOT . '/api/subscriptions/get_monthly_cost.php');
     $start = strpos($source, '    foreach ($subscriptions as $subscription) {');
     $end = strpos($source, '    $formatter =', $start);
     $year = 2026; $month = 11; $userCurrencyId = 1; $canConvertCurrency = false;
@@ -81,8 +81,8 @@ wallos_test('monthly cost skips poisoned schedules and counts one-time purchases
     assert_same(310, $monthlyCost, '30 daily payments plus one purchase');
 });
 
-wallos_test('form write validation rejects forged schedules and normalizes one-time purchases', function () {
-    $source = file_get_contents(WALLOS_ROOT . '/endpoints/subscription/add.php');
+subzero_test('form write validation rejects forged schedules and normalizes one-time purchases', function () {
+    $source = file_get_contents(SUBZERO_ROOT . '/endpoints/subscription/add.php');
     $start = strpos($source, 'if (!validate_frequency($cycle, 1, 5))');
     $end = strpos($source, '$startDate', $start);
     // Rejections terminate the request; throw instead so each input can be tested.
@@ -99,8 +99,8 @@ wallos_test('form write validation rejects forged schedules and normalizes one-t
     assert_same(false, $autoRenew, 'one-time renewal disabled');
 });
 
-wallos_test('API add and edit validate raw frequencies before integer coercion', function () {
-    $source = file_get_contents(WALLOS_ROOT . '/api/subscriptions/set_subscriptions.php');
+subzero_test('API add and edit validate raw frequencies before integer coercion', function () {
+    $source = file_get_contents(SUBZERO_ROOT . '/api/subscriptions/set_subscriptions.php');
     preg_match_all('/if \(!validate_frequency\(\$frequency\)\) \{.*?\$frequency = \(int\)\$frequency;/s', $source, $matches);
     assert_same(2, count($matches[0]), 'both API actions validate');
     foreach ($matches[0] as $fragment) {
@@ -120,8 +120,8 @@ wallos_test('API add and edit validate raw frequencies before integer coercion',
     }
 });
 
-wallos_test('clone clamps corrupt schedules and disables one-time renewal', function () {
-    $source = file_get_contents(WALLOS_ROOT . '/endpoints/subscription/clone.php');
+subzero_test('clone clamps corrupt schedules and disables one-time renewal', function () {
+    $source = file_get_contents(SUBZERO_ROOT . '/endpoints/subscription/clone.php');
     $start = strpos($source, "$" . "subscriptionToClone['cycle'] =");
     $end = strpos($source, '$query = "INSERT', $start);
     foreach ([[0,1,1],[999,1,366],[4,5,1]] as [$frequency,$cycle,$expected]) {

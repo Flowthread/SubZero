@@ -39,8 +39,8 @@ function sc_send($text, $desp = '', $key = '') {
     return $result !== false ? $result : '';
 }
 
-$title = 'Wallos Notification Test';
-$body = 'This is a test notification from Wallos via Serverchan.';
+$title = 'SubZero Notification Test';
+$body = 'This is a test notification from SubZero via Serverchan.';
 
 $result = sc_send($title, $body, $sendkey);
 $info = json_decode($result, true);

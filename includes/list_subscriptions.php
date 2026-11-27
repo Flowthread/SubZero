@@ -125,7 +125,7 @@ function getPricePerMonth($cycle, $frequency, $price)
 
 function getPriceConverted($price, $currency, $database)
 {
-    return wallos_convert_price($price, $currency, $database);
+    return subzero_convert_price($price, $currency, $database);
 }
 
 /**

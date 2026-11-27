@@ -88,7 +88,7 @@ if ($adminRow['login_disabled'] == 1) {
         ]);
 
         $cookieValue = $username . "|" . "abc123ABC" . "|" . $main_currency;
-        setcookie('wallos_login', $cookieValue, [
+        setcookie('subzero_login', $cookieValue, [
             'expires' => $cookieExpire,
             'samesite' => 'Lax',
             'httponly' => true,
@@ -124,7 +124,7 @@ if (isset($_COOKIE['colorTheme'])) {
 // Check if OIDC is enabled and resolve any environment overrides.
 $password_login_disabled = false;
 $oidcEnabled = false;
-$oidcConfiguration = wallos_get_effective_oidc_configuration($db);
+$oidcConfiguration = subzero_get_effective_oidc_configuration($db);
 $oidcEnabled = $oidcConfiguration['enabled'] == 1 && $oidcConfiguration['is_configured'];
 if ($oidcEnabled) {
     $oidcSettings = $oidcConfiguration['settings'];
@@ -165,7 +165,7 @@ if (isset($_POST['username']) && isset($_POST['password']) && $password_login_di
     // SSO-only is enforced here, not just by hiding the form: a direct POST
     // must not be able to authenticate with a local password.
     $loginFailed = true;
-} elseif (isset($_POST['username']) && isset($_POST['password']) && wallos_login_is_throttled($db, $_POST['username'], wallos_login_client_ip())) {
+} elseif (isset($_POST['username']) && isset($_POST['password']) && subzero_login_is_throttled($db, $_POST['username'], subzero_login_client_ip())) {
     $loginFailed = true;
     $loginThrottled = true;
 } elseif (isset($_POST['username']) && isset($_POST['password'])) {
@@ -185,7 +185,7 @@ if (isset($_POST['username']) && isset($_POST['password']) && $password_login_di
         $main_currency = $row['main_currency'];
         $language = $row['language'];
         if (password_verify($password, $hashedPasswordFromDb)) {
-            wallos_login_clear_failures($db, $username, wallos_login_client_ip());
+            subzero_login_clear_failures($db, $username, subzero_login_client_ip());
 
             // Check if the user is in the email_verification table
             $query = "SELECT 1 FROM email_verification WHERE user_id = :userId";
@@ -225,7 +225,7 @@ if (isset($_POST['username']) && isset($_POST['password']) && $password_login_di
                     $addLoginTokensStmt->execute();
                     $_SESSION['token'] = $token;
                     $cookieValue = $username . "|" . $token . "|" . $main_currency;
-                    setcookie('wallos_login', $cookieValue, [
+                    setcookie('subzero_login', $cookieValue, [
                         'expires' => $cookieExpire,
                         'samesite' => 'Lax',
                         'httponly' => true,
@@ -266,11 +266,11 @@ if (isset($_POST['username']) && isset($_POST['password']) && $password_login_di
 
         } else {
             $loginFailed = true;
-            wallos_login_record_failure($db, $username, wallos_login_client_ip());
+            subzero_login_record_failure($db, $username, subzero_login_client_ip());
         }
     } else {
         $loginFailed = true;
-        wallos_login_record_failure($db, $username, wallos_login_client_ip());
+        subzero_login_record_failure($db, $username, subzero_login_client_ip());
     }
 }
 
@@ -282,7 +282,7 @@ if (!$password_login_disabled) {
     // owns offers the password reset link. Configured and invisible would be
     // the worst of the three possible outcomes.
     require_once 'includes/instance_config.php';
-    $adminRow = wallos_get_admin_settings($db);
+    $adminRow = subzero_get_admin_settings($db);
     $registrationsOpen = $adminRow['registrations_open'];
     $maxUsers = $adminRow['max_users'];
 
@@ -320,8 +320,8 @@ if (isset($_GET['error'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="<?= $theme == "light" ? "#FFFFFF" : "#12151C" ?>" id="theme-color" />
-    <meta name="apple-mobile-web-app-title" content="Wallos">
-    <title>Wallos - Subscription Tracker</title>
+    <meta name="apple-mobile-web-app-title" content="SubZero">
+    <title>SubZero - Subscription Tracker</title>
     <link rel="icon" type="image/png" href="images/icon/favicon.ico" sizes="16x16">
     <link rel="apple-touch-icon" href="images/icon/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="152x152" href="images/icon/apple-touch-icon-152.png">
@@ -359,11 +359,11 @@ if (isset($_GET['error'])) {
                 <h1><?= translate('auth_tagline', $i18n) ?></h1>
                 <p><?= translate('auth_tagline_sub', $i18n) ?></p>
             </div>
-            <div class="auth-brand-footer">Wallos &mdash; Subscription Tracker</div>
+            <div class="auth-brand-footer">SubZero &mdash; Subscription Tracker</div>
         </aside>
         <section class="container">
             <header>
-                <div class="logo-image" title="Wallos - Subscription Tracker">
+                <div class="logo-image" title="SubZero - Subscription Tracker">
                     <?php include "images/siteicons/svg/logo.php"; ?>
                 </div>
                 <p>

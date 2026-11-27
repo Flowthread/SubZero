@@ -253,7 +253,7 @@ if ($cycle === 5) {
     die(json_encode(['status' => 'Error', 'message' => 'Frequency must be an integer between 1 and 366.']));
 }
 $frequency = (int)$frequency;
-if (!wallos_valid_payment_date($nextPayment)) {
+if (!subzero_valid_payment_date($nextPayment)) {
     die(json_encode(['status' => 'Error', 'message' => 'Invalid next_payment date.']));
 }
 

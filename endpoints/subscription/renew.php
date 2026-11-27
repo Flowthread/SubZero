@@ -33,7 +33,7 @@ if ($subscriptionToRenew === false) {
 }
 
 try {
-    $nextPaymentDate = wallos_advance_payment($subscriptionToRenew['next_payment'], $subscriptionToRenew['frequency'], $subscriptionToRenew['cycle'], $currentDate, true);
+    $nextPaymentDate = subzero_advance_payment($subscriptionToRenew['next_payment'], $subscriptionToRenew['frequency'], $subscriptionToRenew['cycle'], $currentDate, true);
 } catch (Throwable $e) {
     http_response_code(400);
     die(json_encode(['success' => false, 'message' => 'Invalid subscription payment schedule.']));

@@ -11,17 +11,17 @@ if ($isAdmin != 1) {
 
 // get admin settings from admin table, with anything the deployment owns
 // applied over them
-$adminConfiguration = wallos_get_effective_admin_configuration($db);
+$adminConfiguration = subzero_get_effective_admin_configuration($db);
 $settings = $adminConfiguration['settings'];
 $instanceManagedFields = $adminConfiguration['managed_fields'];
 $instanceNotes = $adminConfiguration['notes'];
 
-$oidcConfiguration = wallos_get_effective_oidc_configuration($db);
+$oidcConfiguration = subzero_get_effective_oidc_configuration($db);
 $oidcSettings = $oidcConfiguration['settings'];
 $oidcManagedFields = $oidcConfiguration['managed_fields'];
 $oidcNotes = $oidcConfiguration['notes'];
 
-$ssrfConfiguration = wallos_get_effective_ssrf_allowlist($db);
+$ssrfConfiguration = subzero_get_effective_ssrf_allowlist($db);
 $ssrfManagedFields = $ssrfConfiguration['is_managed'] ? ['allowlist' => 'SSRF_ALLOWLIST'] : [];
 
 function oidc_input_attrs($field, $managedFields)
@@ -654,7 +654,7 @@ $loginDisabledAllowed = $userCount == 1 && $settings['registrations_open'] == 0;
                             <?= translate('current_version', $i18n) ?>:
                             <span>
                                 <?= htmlspecialchars($version) ?>
-                                <a href="https://github.com/ellite/Wallos/releases/tag/<?= htmlspecialchars($version) ?>"
+                                <a href="https://github.com/Flowthread/SubZero/releases/tag/<?= htmlspecialchars($version) ?>"
                                     target="_blank" title="<?= translate('external_url', $i18n) ?>" rel="noreferrer">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
@@ -664,7 +664,7 @@ $loginDisabledAllowed = $userCount == 1 && $settings['registrations_open'] == 0;
                             <?= translate('latest_version', $i18n) ?>:
                             <span class="updates-list-latest">
                                 <?= htmlspecialchars($latestVersion) ?>
-                                <a href="https://github.com/ellite/Wallos/releases/tag/<?= htmlspecialchars($latestVersion) ?>"
+                                <a href="https://github.com/Flowthread/SubZero/releases/tag/<?= htmlspecialchars($latestVersion) ?>"
                                     target="_blank" title="<?= translate('external_url', $i18n) ?>" rel="noreferrer">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>

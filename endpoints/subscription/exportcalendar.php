@@ -34,7 +34,7 @@ if ($subscription) {
     $subscription['price'] = number_format($subscription['price'], 2);
 
     // Create ICS from subscription information
-    $uid = 'wallos-subscription-' . $subscription['id'] . '@wallos';
+    $uid = 'subzero-subscription-' . $subscription['id'] . '@subzero';
     $summary = icalEscape(html_entity_decode($subscription['name'], ENT_QUOTES, 'UTF-8'));
     $notes = icalEscape($subscription['notes']);
     $category = icalEscape($subscription['category']);

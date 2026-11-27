@@ -8,7 +8,7 @@ function escapeHtml(value) {
 }
 
 // Chrome on Android opens its "Touch to Search" panel when a tap on plain text
-// is not acted on by the page, and most of Wallos is plain text (headings,
+// is not acted on by the page, and most of SubZero is plain text (headings,
 // labels, card text). Chrome treats a tap as handled when the page touches the
 // DOM while handling it, so every click marks a hidden element.
 (function () {

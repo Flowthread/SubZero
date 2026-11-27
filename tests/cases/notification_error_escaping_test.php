@@ -7,8 +7,8 @@
   attacker-controlled and must be HTML-escaped before it is printed.
 */
 
-wallos_test('remote error text in the notification cron output is HTML-escaped', function () {
-    $lines = file(WALLOS_ROOT . '/endpoints/cronjobs/sendnotifications.php');
+subzero_test('remote error text in the notification cron output is HTML-escaped', function () {
+    $lines = file(SUBZERO_ROOT . '/endpoints/cronjobs/sendnotifications.php');
 
     // Echoes whose message comes from a remote response body, not from
     // curl_error() or PHPMailer.

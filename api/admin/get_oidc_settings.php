@@ -18,11 +18,11 @@ Example response:
     "name": "Authentik",
     "client_id": "CJMLcyyS94cUMXkitNZuokayArnn23TXxpeUv48E",
     "client_secret": "SzfQBIibfN0gEAgCORrKnGnrYe9yqASWAYUuu1byelVosCHlnoqAdWlMDppblyuByb38Zw78AAlgMmdK6SWpGjOU4IiqaoltkAEh52trcqCB8briP1TqqXZdar4xfhVw",
-    "authorization_url": "https://auth.bellamylab.com/application/o/authorize/",
-    "token_url": "https://auth.bellamylab.com/application/o/token/",
-    "user_info_url": "https://auth.bellamylab.com/application/o/userinfo/",
-    "redirect_url": "http://localhost:80/wallos",
-    "logout_url": "https://auth.bellamylab.com/application/o/wallos/end-session/",
+    "authorization_url": "https://auth.example.com/application/o/authorize/",
+    "token_url": "https://auth.example.com/application/o/token/",
+    "user_info_url": "https://auth.example.com/application/o/userinfo/",
+    "redirect_url": "http://localhost:80/subzero",
+    "logout_url": "https://auth.example.com/application/o/subzero/end-session/",
     "user_identifier_field": "sub",
     "scopes": "openid email profile",
     "auth_style": "auto",
@@ -83,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" || $_SERVER["REQUEST_METHOD"] === "GET
         exit;
     }
 
-    $oidcConfiguration = wallos_get_effective_oidc_configuration($db);
+    $oidcConfiguration = subzero_get_effective_oidc_configuration($db);
     $oidc_settings = $oidcConfiguration['settings'];
 
     $response = [

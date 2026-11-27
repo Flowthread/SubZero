@@ -8,7 +8,7 @@ $data = json_decode($postData, true);
 
 // An empty bot token is allowed: it means the instance bot, if the deployment
 // configured one, the same as it does to the cron.
-$botToken = wallos_telegram_bot_token($db, $data["bottoken"] ?? '');
+$botToken = subzero_telegram_bot_token($db, $data["bottoken"] ?? '');
 
 if ($botToken === "" || !isset($data["chatid"]) || $data["chatid"] == "") {
     $response = [
@@ -18,7 +18,7 @@ if ($botToken === "" || !isset($data["chatid"]) || $data["chatid"] == "") {
     echo json_encode($response);
 } else {
     // Set the message parameters
-    $title = translate('wallos_notification', $i18n);
+    $title = translate('subzero_notification', $i18n);
     $message = translate('test_notification', $i18n);
 
     $chatId = $data["chatid"];

@@ -57,11 +57,11 @@ function logo_fetch_helper_body($source)
     return $end === false ? substr($source, $start) : substr($source, $start, $end - $start);
 }
 
-wallos_test('every copy of the logo fetch answers in the same shape', function () {
+subzero_test('every copy of the logo fetch answers in the same shape', function () {
     $checked = 0;
 
     foreach (logo_fetch_files() as $path) {
-        $source = file_get_contents(WALLOS_ROOT . '/' . $path);
+        $source = file_get_contents(SUBZERO_ROOT . '/' . $path);
         $body = logo_fetch_helper_body($source);
 
         assert_true($body !== '', $path . ' carries a copy of the helper');
@@ -84,11 +84,11 @@ wallos_test('every copy of the logo fetch answers in the same shape', function (
     assert_same(4, $checked, 'all four copies were found and checked');
 });
 
-wallos_test('every caller reads the answer before using it', function () {
+subzero_test('every caller reads the answer before using it', function () {
     $callSites = 0;
 
     foreach (logo_fetch_files() as $path) {
-        $source = file_get_contents(WALLOS_ROOT . '/' . $path);
+        $source = file_get_contents(SUBZERO_ROOT . '/' . $path);
         $lines = preg_split('/\R/', $source);
 
         foreach ($lines as $number => $line) {

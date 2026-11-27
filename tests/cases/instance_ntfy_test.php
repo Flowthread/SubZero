@@ -13,7 +13,7 @@
   handing a token to whoever types an address into a settings page.
 */
 
-require_once WALLOS_ROOT . '/includes/instance_config.php';
+require_once SUBZERO_ROOT . '/includes/instance_config.php';
 
 function instance_ntfy_set($db, $server, $headers = '')
 {
@@ -23,12 +23,12 @@ function instance_ntfy_set($db, $server, $headers = '')
     $stmt->execute();
 }
 
-wallos_test('an account without a server of its own publishes to the instance server', function () {
-    $db = wallos_test_open_database();
+subzero_test('an account without a server of its own publishes to the instance server', function () {
+    $db = subzero_test_open_database();
 
     instance_ntfy_set($db, 'https://ntfy.example', '{"Authorization": "Bearer instance"}');
 
-    $settings = wallos_ntfy_settings($db, '', '');
+    $settings = subzero_ntfy_settings($db, '', '');
 
     assert_same('https://ntfy.example', $settings['host'], 'the instance server is used');
     assert_same('{"Authorization": "Bearer instance"}', $settings['headers'],
@@ -37,30 +37,30 @@ wallos_test('an account without a server of its own publishes to the instance se
     $db->close();
 });
 
-wallos_test('the instance credential never reaches a server the account chose', function () {
-    $db = wallos_test_open_database();
+subzero_test('the instance credential never reaches a server the account chose', function () {
+    $db = subzero_test_open_database();
 
     instance_ntfy_set($db, 'https://ntfy.example', '{"Authorization": "Bearer instance"}');
 
-    $settings = wallos_ntfy_settings($db, 'https://ntfy.mine.example', '');
+    $settings = subzero_ntfy_settings($db, 'https://ntfy.mine.example', '');
 
     assert_same('https://ntfy.mine.example', $settings['host'], 'the account keeps its own server');
     assert_same('', $settings['headers'],
         'and the installation token is not sent there - not overridden, not read at all');
 
-    $withOwnHeaders = wallos_ntfy_settings($db, 'https://ntfy.mine.example', '{"Authorization": "Bearer mine"}');
+    $withOwnHeaders = subzero_ntfy_settings($db, 'https://ntfy.mine.example', '{"Authorization": "Bearer mine"}');
     assert_same('{"Authorization": "Bearer mine"}', $withOwnHeaders['headers'],
         'its own credential travels with its own server, as before');
 
     $db->close();
 });
 
-wallos_test('an account on the instance server may still use a token of its own', function () {
-    $db = wallos_test_open_database();
+subzero_test('an account on the instance server may still use a token of its own', function () {
+    $db = subzero_test_open_database();
 
     instance_ntfy_set($db, 'https://ntfy.example', '{"Authorization": "Bearer instance"}');
 
-    $settings = wallos_ntfy_settings($db, '', '{"Authorization": "Bearer mine"}');
+    $settings = subzero_ntfy_settings($db, '', '{"Authorization": "Bearer mine"}');
 
     assert_same('https://ntfy.example', $settings['host'], 'the server is the shared one');
     assert_same('{"Authorization": "Bearer mine"}', $settings['headers'],
@@ -69,54 +69,54 @@ wallos_test('an account on the instance server may still use a token of its own'
     $db->close();
 });
 
-wallos_test('an installation without an instance server behaves as it did', function () {
-    $db = wallos_test_open_database();
+subzero_test('an installation without an instance server behaves as it did', function () {
+    $db = subzero_test_open_database();
 
-    $empty = wallos_ntfy_settings($db, '', '{"Authorization": "Bearer mine"}');
+    $empty = subzero_ntfy_settings($db, '', '{"Authorization": "Bearer mine"}');
     assert_same('', $empty['host'], 'no server anywhere is still no server');
     assert_same('{"Authorization": "Bearer mine"}', $empty['headers'], 'and the row is untouched');
 
-    $own = wallos_ntfy_settings($db, 'https://ntfy.mine.example', '');
+    $own = subzero_ntfy_settings($db, 'https://ntfy.mine.example', '');
     assert_same('https://ntfy.mine.example', $own['host'], 'an account with its own is unaffected');
 
     $db->close();
 });
 
-wallos_test('the environment owns the server and the credential when they are set', function () {
-    $db = wallos_test_open_database();
+subzero_test('the environment owns the server and the credential when they are set', function () {
+    $db = subzero_test_open_database();
 
     instance_ntfy_set($db, 'https://database.example', '{"Authorization": "Bearer database"}');
-    putenv('WALLOS_NTFY_SERVER=https://environment.example');
-    putenv('WALLOS_NTFY_HEADERS={"Authorization": "Bearer environment"}');
+    putenv('SUBZERO_NTFY_SERVER=https://environment.example');
+    putenv('SUBZERO_NTFY_HEADERS={"Authorization": "Bearer environment"}');
 
-    $configuration = wallos_get_effective_admin_configuration($db);
+    $configuration = subzero_get_effective_admin_configuration($db);
 
     assert_same('https://environment.example', $configuration['settings']['ntfy_server'],
         'the variable wins over the row');
     assert_true(isset($configuration['managed_fields']['ntfy_headers']),
         'and the page is told the credential is managed, so it is never rendered as a value');
 
-    putenv('WALLOS_NTFY_SERVER');
-    putenv('WALLOS_NTFY_HEADERS');
+    putenv('SUBZERO_NTFY_SERVER');
+    putenv('SUBZERO_NTFY_HEADERS');
     $db->close();
 });
 
-wallos_test('every place that sends to ntfy resolves the server the same way', function () {
+subzero_test('every place that sends to ntfy resolves the server the same way', function () {
     foreach ([
         'endpoints/cronjobs/sendnotifications.php',
         'endpoints/cronjobs/sendcancellationnotifications.php',
         'endpoints/notifications/testntfynotifications.php',
     ] as $path) {
-        $source = file_get_contents(WALLOS_ROOT . '/' . $path);
+        $source = file_get_contents(SUBZERO_ROOT . '/' . $path);
 
-        assert_contains('wallos_ntfy_settings(', $source, $path . ' resolves the server');
+        assert_contains('subzero_ntfy_settings(', $source, $path . ' resolves the server');
     }
 
     // The resolution has to happen before the SSRF check reads the host, or an
     // instance server would be sent to unchecked.
-    $cron = file_get_contents(WALLOS_ROOT . '/endpoints/cronjobs/sendnotifications.php');
+    $cron = file_get_contents(SUBZERO_ROOT . '/endpoints/cronjobs/sendnotifications.php');
     assert_true(
-        strpos($cron, 'wallos_ntfy_settings(') < strpos($cron, 'is_url_safe_for_ssrf($ntfy[\'host\']'),
+        strpos($cron, 'subzero_ntfy_settings(') < strpos($cron, 'is_url_safe_for_ssrf($ntfy[\'host\']'),
         'the host is resolved before it is checked'
     );
 });

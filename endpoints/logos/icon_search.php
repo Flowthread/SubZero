@@ -31,7 +31,7 @@ function iconIndexFetch($url)
     curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTPS);
     curl_setopt($ch, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTPS);
     curl_setopt($ch, CURLOPT_TIMEOUT, 20);
-    curl_setopt($ch, CURLOPT_USERAGENT, 'Wallos');
+    curl_setopt($ch, CURLOPT_USERAGENT, 'SubZero');
 
     $response = curl_exec($ch);
     $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
@@ -43,7 +43,7 @@ function iconIndexFetch($url)
 // Fetches an index JSON with a temp-file cache so we don't pull it on every search.
 function iconIndexGetCached($name, $url)
 {
-    $cacheFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'wallos-icon-index-' . $name . '.json';
+    $cacheFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'subzero-icon-index-' . $name . '.json';
 
     if (file_exists($cacheFile) && (time() - filemtime($cacheFile)) < ICON_SEARCH_CACHE_TTL) {
         $cached = file_get_contents($cacheFile);

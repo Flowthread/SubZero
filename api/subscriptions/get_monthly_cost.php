@@ -115,7 +115,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" || $_SERVER["REQUEST_METHOD"] === "GET
 
     // Calculate the monthly cost based on the next_payment_date, payment cycle, and payment frequency
     foreach ($subscriptions as $subscription) {
-        if (!wallos_valid_payment_date($subscription['next_payment'])) {
+        if (!subzero_valid_payment_date($subscription['next_payment'])) {
             continue;
         }
         $nextPaymentDate = strtotime($subscription['next_payment']);

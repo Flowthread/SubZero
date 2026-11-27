@@ -10,7 +10,7 @@ $data = json_decode($postData, true);
 // The same resolution the cron does, so the button tests what will actually be
 // sent: an account with no server of its own is tested against the instance
 // server rather than told to fill the field in. The token stays its own.
-$data["gotify_url"] = wallos_gotify_server($db, $data["gotify_url"] ?? '');
+$data["gotify_url"] = subzero_gotify_server($db, $data["gotify_url"] ?? '');
 
 if (
     !isset($data["gotify_url"]) || $data["gotify_url"] == "" ||
@@ -23,7 +23,7 @@ if (
     die(json_encode($response));
 } else {
     // Set the message parameters
-    $title = translate('wallos_notification', $i18n);
+    $title = translate('subzero_notification', $i18n);
     $message = translate('test_notification', $i18n);
     $priority = 5;
 

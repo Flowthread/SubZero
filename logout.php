@@ -17,7 +17,7 @@ $logoutOIDC = false;
 // Check if user is logged in with OIDC
 if (isset($_SESSION['from_oidc']) && $_SESSION['from_oidc'] === true) {
     $logoutOIDC = true;
-    $oidcConfiguration = wallos_get_effective_oidc_configuration($db);
+    $oidcConfiguration = subzero_get_effective_oidc_configuration($db);
     $oidcSettings = $oidcConfiguration['settings'];
     $logoutUrl = $oidcSettings['logout_url'] ?? '';
     $oidcIdToken = $_SESSION['oidc_id_token'] ?? null;
@@ -40,13 +40,13 @@ if (isset($_SESSION['token'])) {
     $stmt = $db->prepare($sql);
 
     if ($stmt === false) {
-        error_log('Wallos: could not prepare the login token deletion on logout; '
+        error_log('SubZero: could not prepare the login token deletion on logout; '
             . 'any browser still holding the cookie stays signed in');
     } else {
         $stmt->bindParam(':token', $token, SQLITE3_TEXT);
 
         if ($stmt->execute() === false) {
-            error_log('Wallos: could not revoke the login token on logout; '
+            error_log('SubZero: could not revoke the login token on logout; '
                 . 'any browser still holding the cookie stays signed in');
         }
     }
@@ -54,7 +54,7 @@ if (isset($_SESSION['token'])) {
 $_SESSION = array();
 session_destroy();
 $cookieExpire = time() - 3600;
-setcookie('wallos_login', '', $cookieExpire);
+setcookie('subzero_login', '', $cookieExpire);
 $db->close();
 
 if ($logoutOIDC && !empty($logoutUrl)) {

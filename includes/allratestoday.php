@@ -132,7 +132,7 @@ function allratestoday_detail($decoded)
 /**
  * The currency codes that could be in the table, and the ones left behind.
  *
- * A currency in Wallos is three free-text fields, so an invented code is
+ * A currency in SubZero is three free-text fields, so an invented code is
  * accepted and stored. The provider answers with its whole table regardless, so
  * a malformed code cannot refuse the request here; it is held back only so the
  * answer can say it was never asked about.

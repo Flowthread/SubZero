@@ -1,9 +1,9 @@
 <?php
 
-$databaseFile = __DIR__ . '/../../db/wallos.db';
+$databaseFile = __DIR__ . '/../../db/subzero.db';
 
 // A request that reaches the web server before this script runs makes SQLite
-// create an empty wallos.db. A file without the user table is a database that
+// create an empty subzero.db. A file without the user table is a database that
 // was never set up, so it is created like a missing one.
 $databaseNeedsCreating = !file_exists($databaseFile);
 if (!$databaseNeedsCreating) {

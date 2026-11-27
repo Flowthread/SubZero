@@ -5,11 +5,11 @@ require_once __DIR__ . '/../../includes/connect_endpoint_crontabs.php';
 
 $options = [
     'http' => [
-        'header' => "User-Agent: Wallos\r\n"
+        'header' => "User-Agent: SubZero\r\n"
     ]
 ];
 
-$repository = 'ellite/Wallos'; // Change this to your repository if you fork Wallos
+$repository = 'Flowthread/SubZero'; // Change this to your repository if you fork SubZero
 $url = "https://api.github.com/repos/$repository/releases/latest";
 
 $context = stream_context_create($options);

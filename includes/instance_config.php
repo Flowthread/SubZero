@@ -3,7 +3,7 @@
 /*
   Instance settings the deployment can own.
 
-  Wallos keeps its instance SMTP and its public URL in the admin table, entered
+  SubZero keeps its instance SMTP and its public URL in the admin table, entered
   through the admin page. That works, and it keeps working exactly as before -
   but it means the credentials of the mail server live in the database, and that
   somebody has to type them in again by hand after every fresh volume. In a
@@ -30,7 +30,7 @@
  * @param string $name
  * @return string|null
  */
-function wallos_env_value($name)
+function subzero_env_value($name)
 {
     $value = getenv($name);
     if ($value !== false) {
@@ -52,9 +52,9 @@ function wallos_env_value($name)
  * @param string $name
  * @return bool
  */
-function wallos_has_env_value($name)
+function subzero_has_env_value($name)
 {
-    return wallos_env_value($name) !== null;
+    return subzero_env_value($name) !== null;
 }
 
 /**
@@ -70,12 +70,12 @@ function wallos_has_env_value($name)
  * @param string $name
  * @return array{value: string|null, source: string|null, note: string|null}
  */
-function wallos_env_secret($name)
+function subzero_env_secret($name)
 {
     $missing = ['value' => null, 'source' => null, 'note' => null];
 
-    if (wallos_has_env_value($name . '_FILE')) {
-        $path = trim((string) wallos_env_value($name . '_FILE'));
+    if (subzero_has_env_value($name . '_FILE')) {
+        $path = trim((string) subzero_env_value($name . '_FILE'));
 
         if ($path === '') {
             return ['value' => null, 'source' => null, 'note' => $name . '_FILE is empty.'];
@@ -103,8 +103,8 @@ function wallos_env_secret($name)
         return ['value' => $contents, 'source' => $name . '_FILE', 'note' => null];
     }
 
-    if (wallos_has_env_value($name)) {
-        return ['value' => (string) wallos_env_value($name), 'source' => $name, 'note' => null];
+    if (subzero_has_env_value($name)) {
+        return ['value' => (string) subzero_env_value($name), 'source' => $name, 'note' => null];
     }
 
     return $missing;
@@ -115,21 +115,21 @@ function wallos_env_secret($name)
  *
  * @return array<string, string> column => variable name
  */
-function wallos_instance_config_variables()
+function subzero_instance_config_variables()
 {
     return [
-        'smtp_address' => 'WALLOS_SMTP_HOST',
-        'smtp_port' => 'WALLOS_SMTP_PORT',
-        'encryption' => 'WALLOS_SMTP_ENCRYPTION',
-        'smtp_username' => 'WALLOS_SMTP_USERNAME',
-        'smtp_password' => 'WALLOS_SMTP_PASSWORD',
-        'from_email' => 'WALLOS_SMTP_FROM',
-        'server_url' => 'WALLOS_SERVER_URL',
-        'telegram_bot_token' => 'WALLOS_TELEGRAM_BOT_TOKEN',
-        'ntfy_server' => 'WALLOS_NTFY_SERVER',
-        'ntfy_headers' => 'WALLOS_NTFY_HEADERS',
-        'gotify_server' => 'WALLOS_GOTIFY_SERVER',
-        'pushover_token' => 'WALLOS_PUSHOVER_TOKEN',
+        'smtp_address' => 'SUBZERO_SMTP_HOST',
+        'smtp_port' => 'SUBZERO_SMTP_PORT',
+        'encryption' => 'SUBZERO_SMTP_ENCRYPTION',
+        'smtp_username' => 'SUBZERO_SMTP_USERNAME',
+        'smtp_password' => 'SUBZERO_SMTP_PASSWORD',
+        'from_email' => 'SUBZERO_SMTP_FROM',
+        'server_url' => 'SUBZERO_SERVER_URL',
+        'telegram_bot_token' => 'SUBZERO_TELEGRAM_BOT_TOKEN',
+        'ntfy_server' => 'SUBZERO_NTFY_SERVER',
+        'ntfy_headers' => 'SUBZERO_NTFY_HEADERS',
+        'gotify_server' => 'SUBZERO_GOTIFY_SERVER',
+        'pushover_token' => 'SUBZERO_PUSHOVER_TOKEN',
     ];
 }
 
@@ -138,7 +138,7 @@ function wallos_instance_config_variables()
  *
  * @return string[]
  */
-function wallos_instance_config_secrets()
+function subzero_instance_config_secrets()
 {
     return ['smtp_password', 'telegram_bot_token', 'ntfy_headers', 'pushover_token'];
 }
@@ -152,7 +152,7 @@ function wallos_instance_config_secrets()
  * @param SQLite3 $db
  * @return array{settings: array, managed_fields: array<string, string>, notes: string[]}
  */
-function wallos_get_effective_admin_configuration($db)
+function subzero_get_effective_admin_configuration($db)
 {
     $settings = [];
     $stmt = $db->prepare('SELECT * FROM admin');
@@ -168,11 +168,11 @@ function wallos_get_effective_admin_configuration($db)
 
     $managedFields = [];
     $notes = [];
-    $secrets = wallos_instance_config_secrets();
+    $secrets = subzero_instance_config_secrets();
 
-    foreach (wallos_instance_config_variables() as $column => $variable) {
+    foreach (subzero_instance_config_variables() as $column => $variable) {
         if (in_array($column, $secrets, true)) {
-            $secret = wallos_env_secret($variable);
+            $secret = subzero_env_secret($variable);
 
             if ($secret['note'] !== null) {
                 $notes[] = $secret['note'];
@@ -187,11 +187,11 @@ function wallos_get_effective_admin_configuration($db)
             continue;
         }
 
-        if (!wallos_has_env_value($variable)) {
+        if (!subzero_has_env_value($variable)) {
             continue;
         }
 
-        $value = trim((string) wallos_env_value($variable));
+        $value = trim((string) subzero_env_value($variable));
 
         // An empty variable is not a configuration. Treating it as one would
         // let a typo in a compose file silently switch mail off with the admin
@@ -237,9 +237,9 @@ function wallos_get_effective_admin_configuration($db)
  * @param SQLite3 $db
  * @return array
  */
-function wallos_get_admin_settings($db)
+function subzero_get_admin_settings($db)
 {
-    return wallos_get_effective_admin_configuration($db)['settings'];
+    return subzero_get_effective_admin_configuration($db)['settings'];
 }
 
 /**
@@ -259,11 +259,11 @@ function wallos_get_admin_settings($db)
  *
  * @param array<string, mixed>  $posted        Form field name => posted value.
  * @param array<string, string> $fieldColumns  Form field name => admin column.
- * @param array<string, string> $managedFields Admin column => variable name that owns it, from wallos_get_effective_admin_configuration().
+ * @param array<string, string> $managedFields Admin column => variable name that owns it, from subzero_get_effective_admin_configuration().
  * @param array<string, mixed>  $settings      The effective admin settings (column => value) the fallback reads from.
  * @return array<string, mixed> $posted, with any empty managed field filled in.
  */
-function wallos_fill_managed_form_fields($posted, $fieldColumns, $managedFields, $settings)
+function subzero_fill_managed_form_fields($posted, $fieldColumns, $managedFields, $settings)
 {
     foreach ($fieldColumns as $field => $column) {
         $value = isset($posted[$field]) ? trim((string) $posted[$field]) : '';
@@ -289,7 +289,7 @@ function wallos_fill_managed_form_fields($posted, $fieldColumns, $managedFields,
  * @param mixed   $userToken The bot_token on the user's own row.
  * @return string The token to send with, or '' when there is none.
  */
-function wallos_telegram_bot_token($db, $userToken)
+function subzero_telegram_bot_token($db, $userToken)
 {
     $userToken = trim((string) $userToken);
 
@@ -297,7 +297,7 @@ function wallos_telegram_bot_token($db, $userToken)
         return $userToken;
     }
 
-    $settings = wallos_get_admin_settings($db);
+    $settings = subzero_get_admin_settings($db);
 
     return trim((string) ($settings['telegram_bot_token'] ?? ''));
 }
@@ -329,7 +329,7 @@ function wallos_telegram_bot_token($db, $userToken)
  * @param mixed   $userHeaders The headers on the user's own row.
  * @return array{host: string, headers: string} What to send with.
  */
-function wallos_ntfy_settings($db, $userHost, $userHeaders)
+function subzero_ntfy_settings($db, $userHost, $userHeaders)
 {
     $userHost = trim((string) $userHost);
     $userHeaders = (string) $userHeaders;
@@ -338,7 +338,7 @@ function wallos_ntfy_settings($db, $userHost, $userHeaders)
         return ['host' => $userHost, 'headers' => $userHeaders];
     }
 
-    $settings = wallos_get_admin_settings($db);
+    $settings = subzero_get_admin_settings($db);
     $instanceHost = trim((string) ($settings['ntfy_server'] ?? ''));
 
     if ($instanceHost === '') {
@@ -369,7 +369,7 @@ function wallos_ntfy_settings($db, $userHost, $userHeaders)
  * @param mixed   $userUrl The url on the user's own row.
  * @return string The server to send to, or '' when there is none.
  */
-function wallos_gotify_server($db, $userUrl)
+function subzero_gotify_server($db, $userUrl)
 {
     $userUrl = trim((string) $userUrl);
 
@@ -377,7 +377,7 @@ function wallos_gotify_server($db, $userUrl)
         return $userUrl;
     }
 
-    $settings = wallos_get_admin_settings($db);
+    $settings = subzero_get_admin_settings($db);
 
     return trim((string) ($settings['gotify_server'] ?? ''));
 }
@@ -400,7 +400,7 @@ function wallos_gotify_server($db, $userUrl)
  * @param mixed   $userToken The token on the user's own row.
  * @return string The application token to send with, or '' when there is none.
  */
-function wallos_pushover_token($db, $userToken)
+function subzero_pushover_token($db, $userToken)
 {
     $userToken = trim((string) $userToken);
 
@@ -408,7 +408,7 @@ function wallos_pushover_token($db, $userToken)
         return $userToken;
     }
 
-    $settings = wallos_get_admin_settings($db);
+    $settings = subzero_get_admin_settings($db);
 
     return trim((string) ($settings['pushover_token'] ?? ''));
 }

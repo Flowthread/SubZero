@@ -1,17 +1,15 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./images/siteicons/walloswhite.png">
-    <source media="(prefers-color-scheme: light)" srcset="./images/siteicons/wallos.png">
-    <img alt="Wallos" src="./images/siteicons/wallos.png">
+    <source media="(prefers-color-scheme: dark)" srcset="./images/siteicons/subzerowhite.png">
+    <source media="(prefers-color-scheme: light)" srcset="./images/siteicons/subzero.png">
+    <img alt="SubZero" src="./images/siteicons/subzero.png" width="215">
   </picture>
 
-  <p>Wallos: Open-Source Personal Subscription Tracker</p>
+  <p>SubZero: Open-Source Personal Subscription Tracker</p>
 
-  [![Stars](https://img.shields.io/github/stars/ellite/Wallos?style=flat-square)](https://github.com/ellite/Wallos)
-  [![Docker](https://img.shields.io/docker/pulls/bellamy/wallos?style=flat-square)](https://hub.docker.com/r/bellamy/wallos)
-  [![GitHub contributors](https://img.shields.io/github/contributors/ellite/Wallos?style=flat-square)](https://github.com/ellite/Wallos/graphs/contributors)
-  [![GitHub Sponsors](https://img.shields.io/github/sponsors/ellite?style=flat-square)](https://github.com/sponsors/ellite)
-  [![Discord](https://img.shields.io/discord/1237073478910214235?logo=discord&style=flat-square)](https://discord.gg/anex9GUrPW)
+  [![Stars](https://img.shields.io/github/stars/Flowthread/SubZero?style=flat-square)](https://github.com/Flowthread/SubZero)
+  [![Docker](https://img.shields.io/docker/pulls/flowthread/subzero?style=flat-square)](https://hub.docker.com/r/flowthread/subzero)
+  [![GitHub contributors](https://img.shields.io/github/contributors/Flowthread/SubZero?style=flat-square)](https://github.com/Flowthread/SubZero/graphs/contributors)
 </div>
 
 
@@ -19,7 +17,6 @@
 
 - [Introduction](#introduction)
 - [Features](#features)
-- [Demo](#demo)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
     - [Baremetal](#baremetal)
@@ -42,39 +39,28 @@
 
 ## Introduction
 
-Wallos is a powerful, open-source, and self-hostable web application designed to empower you in managing your finances with ease. Say goodbye to complicated spreadsheets and expensive financial software – Wallos simplifies the process of tracking expenses and helps you gain better control over your financial life.
+SubZero is a powerful, open-source, and self-hostable web application designed to empower you in managing your finances with ease. Say goodbye to complicated spreadsheets and expensive financial software – SubZero simplifies the process of tracking expenses and helps you gain better control over your financial life.
 
 ## Features
 
 - Subscription Management: Keep track of your recurring subscriptions and payments, ensuring you never miss a due date.
 - Category Management: Organize your expenses into customizable categories, enabling you to gain insights into your spending habits.
-- Multi-Currency support: Wallos supports multiple currencies, allowing you to manage your finances in the currency of your choice.
+- Multi-Currency support: SubZero supports multiple currencies, allowing you to manage your finances in the currency of your choice.
 - Currency Conversion: Integrates with the Fixer API so you can get exchange rates and see all your subscriptions on your main currency.
-- Data Privacy: As a self-hosted application, Wallos ensures that your financial data remains private and secure on your own server.
-- Customization: Tailor Wallos to your needs with customizable categories, currencies, themes and other display options.
+- Data Privacy: As a self-hosted application, SubZero ensures that your financial data remains private and secure on your own server.
+- Customization: Tailor SubZero to your needs with customizable categories, currencies, themes and other display options.
 - Sorting Options: Allowing you to view your subscriptions from different perspectives.
-- Logo Search: Wallos can search the web for the logo of your subscriptions if you don't have them available for upload.
-- Mobile view: Wallos on the go.
+- Logo Search: SubZero can search the web for the logo of your subscriptions if you don't have them available for upload.
+- Mobile view: SubZero on the go.
 - Statistics: Another perspective into your spendings.
-- Notifications:  Wallos supports multiple notification methods (email, discord, pushover, telegram, gotify and webhooks). Get notified about your upcoming payments.
+- Notifications:  SubZero supports multiple notification methods (email, discord, pushover, telegram, gotify and webhooks). Get notified about your upcoming payments.
 - Multi Language support.
 - OIDC with OAuth
 - AI Recommendations with ChatGPT, Gemini, OpenRouter, a local Ollama or any OpenAI-compatible API
 
-## Demo
-
-If you want to try Wallos, a demo is available at [https://demo.wallosapp.com](https://demo.wallosapp.com).  
-The database is reset every 2 hours.  
-To access the demo use the following credentials:
-
-```python
-Username: demo  
-Password: demo
-```
-
 ## Getting Started
 
-See instructions to run Wallos below.
+See instructions to run SubZero below.
 
 ### Prerequisites
 
@@ -101,7 +87,7 @@ See instructions to run Wallos below.
 #### Baremetal
 
 1. Download or clone this repo and move the files into your web root - usually `/var/www/html`
-2. Rename `/db/wallos.empty.db` to `/db/wallos.db`
+2. Rename `/db/subzero.empty.db` to `/db/subzero.db`
 3. Open the app in your browser — migrations run automatically on the registration page
 4. Add the following scripts to your cronjobs with `crontab -e`
 
@@ -119,7 +105,7 @@ See instructions to run Wallos below.
 ```
 
 5. If your web root is not `/var/www/html/` adjust the cronjobs above accordingly.
-6. **Apache only:** the repo ships a `.htaccess` that denies access to `db/` and `.tmp/` and to `*.db` files. Make sure your virtual host has `AllowOverride All` so it is honored, and check that `https://your-host/db/wallos.db` returns 403. Without it the whole database, including password hashes, can be downloaded. NGINX users get the same protection from the shipped `nginx.conf`.
+6. **Apache only:** the repo ships a `.htaccess` that denies access to `db/` and `.tmp/` and to `*.db` files. Make sure your virtual host has `AllowOverride All` so it is honored, and check that `https://your-host/db/subzero.db` returns 403. Without it the whole database, including password hashes, can be downloaded. NGINX users get the same protection from the shipped `nginx.conf`.
 
 #### Updating
 
@@ -133,29 +119,29 @@ php /var/www/html/endpoints/db/migrate.php
 #### Docker
 
 ```bash
-docker run -d --name wallos -v /path/to/config/wallos/db:/var/www/html/db \
--v /path/to/config/wallos/logos:/var/www/html/images/uploads/logos \
+docker run -d --name subzero -v /path/to/config/subzero/db:/var/www/html/db \
+-v /path/to/config/subzero/logos:/var/www/html/images/uploads/logos \
 -e TZ=Europe/Berlin -p 8282:80 --restart unless-stopped \
-bellamy/wallos:latest
+flowthread/subzero:latest
 ```
 
 Disable healthcheck (optional, e.g., for Docker <25 or faster startup reporting):
 
 ```bash
-docker run -d --name wallos -v /path/to/config/wallos/db:/var/www/html/db \
--v /path/to/config/wallos/logos:/var/www/html/images/uploads/logos \
+docker run -d --name subzero -v /path/to/config/subzero/db:/var/www/html/db \
+-v /path/to/config/subzero/logos:/var/www/html/images/uploads/logos \
 -e TZ=Europe/Berlin -p 8282:80 --restart unless-stopped \
 --health-cmd=NONE \
-bellamy/wallos:latest
+flowthread/subzero:latest
 ```
 
 ### Docker Compose
 
 ```
 services:
-  wallos:
-    container_name: wallos
-    image: bellamy/wallos:latest
+  subzero:
+    container_name: subzero
+    image: flowthread/subzero:latest
     ports:
       - "8282:80/tcp"
     environment:
@@ -171,9 +157,9 @@ Disable healthcheck (optional, e.g., for Docker <25 or faster startup reporting)
 
 ```
 services:
-  wallos:
-    container_name: wallos
-    image: bellamy/wallos:latest
+  subzero:
+    container_name: subzero
+    image: flowthread/subzero:latest
     ports:
       - "8282:80/tcp"
     environment:
@@ -188,47 +174,47 @@ services:
 
 ## Usage
 
-Just open the browser and open `ip:port` of the machine running wallos.  
-On the first time you run wallos a user account must be created.  
+Just open the browser and open `ip:port` of the machine running subzero.  
+On the first time you run subzero a user account must be created.  
 Go to settings and personalise your Avatar and add members of your household. While there add / remove any categories and currencies.  
 Get a free API Key from [Fixer](https://fixer.io/#pricing_plan) and add it in the settings.  
 If you want to trigger an Update of the exchange rates, change your main currency after adding the API Key, and then change it back to your preferred one.  
 
 ## Screenshots
 
-![Screenshot](screenshots/wallos-subscriptions-light.png)
+![Screenshot](screenshots/subzero-subscriptions-light.png)
 
 <details>
 <summary>See more screenshots</summary>
 
-![Screenshot](screenshots/wallos-subscriptions-dark.png)
+![Screenshot](screenshots/subzero-subscriptions-dark.png)
 
-![Screenshot](screenshots/wallos-subscriptions-popup.png)
+![Screenshot](screenshots/subzero-subscriptions-popup.png)
 
-![Screenshot](screenshots/wallos-dashboard-light.png)
+![Screenshot](screenshots/subzero-dashboard-light.png)
 
-![Screenshot](screenshots/wallos-dashboard-dark.png)
+![Screenshot](screenshots/subzero-dashboard-dark.png)
 
-![Screenshot](screenshots/wallos-stats.png)
+![Screenshot](screenshots/subzero-stats.png)
 
-![Screenshot](screenshots/wallos-calendar.png)
+![Screenshot](screenshots/subzero-calendar.png)
 
-![Screenshot](screenshots/wallos-form.png)
+![Screenshot](screenshots/subzero-form.png)
 
-![Screenshot](screenshots/wallos-subscriptions-mobile-light.png) ![Screenshot](screenshots/wallos-subscriptions-mobile-dark.png)
+![Screenshot](screenshots/subzero-subscriptions-mobile-light.png) ![Screenshot](screenshots/subzero-subscriptions-mobile-dark.png)
 
-![Screenshot](screenshots/wallos-subscriptions-mobile-sheet.png)
+![Screenshot](screenshots/subzero-subscriptions-mobile-sheet.png)
 
-![Screenshot](screenshots/wallos-dashboard-mobile-light.png) ![Screenshot](screenshots/wallos-dashboard-mobile-dark.png)
+![Screenshot](screenshots/subzero-dashboard-mobile-light.png) ![Screenshot](screenshots/subzero-dashboard-mobile-dark.png)
 
 </details>
 
 ## OIDC
 
 OIDC can be enabled on the Admin page and can be used with providers that support OAuth.
-Wallos can also resolve OIDC settings declaratively from environment variables. When an `OIDC_*` variable is set, it overrides the corresponding database value at runtime without rewriting the database.
+SubZero can also resolve OIDC settings declaratively from environment variables. When an `OIDC_*` variable is set, it overrides the corresponding database value at runtime without rewriting the database.
 
-If `OIDC_ISSUER` is set, Wallos will fetch `/.well-known/openid-configuration` at runtime and use discovery for the authorization, token, and user info endpoints unless a more specific endpoint variable is also set.
+If `OIDC_ISSUER` is set, SubZero will fetch `/.well-known/openid-configuration` at runtime and use discovery for the authorization, token, and user info endpoints unless a more specific endpoint variable is also set.
 
 | Environment Variable | UI Equivalent |
 | --- | --- |
@@ -251,13 +237,13 @@ If `OIDC_ISSUER` is set, Wallos will fetch `/.well-known/openid-configuration` a
 
 ### SSRF allowlist
 
-Wallos blocks webhook, SMTP, and OIDC endpoint URLs that resolve to private/link-local/loopback addresses unless the host is present in the Security Settings allowlist. Normally that allowlist is edited through the Admin UI, which requires a manual login before OIDC can be used against an identity provider on a private address (e.g. a self-hosted IdP at `auth.example.com`).
+SubZero blocks webhook, SMTP, and OIDC endpoint URLs that resolve to private/link-local/loopback addresses unless the host is present in the Security Settings allowlist. Normally that allowlist is edited through the Admin UI, which requires a manual login before OIDC can be used against an identity provider on a private address (e.g. a self-hosted IdP at `auth.example.com`).
 
 Setting the `SSRF_ALLOWLIST` environment variable overrides the database value entirely (same full-override semantics as the `OIDC_*` variables above), so the allowlist can be provisioned on first boot with no manual UI step. It accepts a comma-separated list of hosts/IPs, optionally with a port (e.g. `SSRF_ALLOWLIST=auth.example.com,192.168.1.100:8123`). While set, the Security Settings field in the Admin UI is shown but disabled.
 
 ## AI Recommendations
 
-Wallos can ask an AI model for ways to save money on your subscriptions.
+SubZero can ask an AI model for ways to save money on your subscriptions.
 Each user sets it up under Settings, in the AI Recommendations section: enable it, choose a provider, then select **Test** to load the available models, pick one and save.
 
 | Provider | Needs |
@@ -277,7 +263,7 @@ For any user other than the first (admin) account, the admin also has to enable 
 
 ## API Documentation
 
-Wallos provides a comprehensive API that allows you to interact with the application programmatically. The API documentation is available at [https://api.wallosapp.com/](https://api.wallosapp.com/).
+SubZero provides a comprehensive API that allows you to interact with the application programmatically. The endpoints live under [`api/`](api) in this repository.
 
 ## Contributing
 
@@ -287,13 +273,13 @@ I welcome contributions from the community and look forward to working with you 
 
 ### Contributors
 
-<a href="https://github.com/ellite/wallos/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=ellite/wallos" />
+<a href="https://github.com/Flowthread/SubZero/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Flowthread/SubZero" />
 </a>
 
 ### Translations
 
-If you want to contribute with a translation of wallos:
+If you want to contribute with a translation of subzero:
 - Add your language code to `includes/i18n/languages.php` in the format `"en" => ["name" => "English", "dir" => "ltr"],`. Please use the original language name and not the english translation.
 - Create a copy of the file `includes/i18n/en.php` and rename it to the language code you used above. Example: pt.php for "pt" => ["name" => "Português", "dir" => "ltr"],.
 - Translate all the values on the language file to the new language. (Incomplete translations will not be accepted).
@@ -310,8 +296,11 @@ I chose the GNU General Public License version 3 (GPLv3) for this project becaus
 
 I strongly believe in the importance of open source software and the collaborative nature of development, and I invite contributors to help improve this project.
 
+### Credits
+
+SubZero is a rebrand of [Wallos](https://github.com/ellite/Wallos), the open-source subscription tracker by the Wallos contributors. The original work remains available under the same GPLv3 license.
+
 ## Links
 
-- The author: [henrique.pt](https://henrique.pt)
-- Wallos Landingpage: [wallosapp.com](https://wallosapp.com)
-- Join the conversation: [Discord Server](https://discord.gg/anex9GUrPW)
+- Repository: [github.com/Flowthread/SubZero](https://github.com/Flowthread/SubZero)
+- Issues and feature requests: [github.com/Flowthread/SubZero/issues](https://github.com/Flowthread/SubZero/issues)

@@ -16,11 +16,11 @@
  */
 function restoreSessionFromRememberMeCookie($db)
 {
-    if (!isset($_COOKIE['wallos_login'])) {
+    if (!isset($_COOKIE['subzero_login'])) {
         return false;
     }
 
-    $cookie = explode('|', $_COOKIE['wallos_login'], 3);
+    $cookie = explode('|', $_COOKIE['subzero_login'], 3);
     if (count($cookie) !== 3) {
         return false;
     }

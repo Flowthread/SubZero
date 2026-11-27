@@ -8,7 +8,7 @@
 // not the person it reaches. The user key is what names the person, and it
 // stays on each user's own row. Before this, every member of a household had
 // to register an application of their own at pushover.net and paste its token
-// into Wallos, so notifications arrived from as many applications as there are
+// into SubZero, so notifications arrived from as many applications as there are
 // people in the house.
 //
 // Empty means what it has always meant: no instance application, and a user's

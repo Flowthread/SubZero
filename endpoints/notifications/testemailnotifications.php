@@ -23,15 +23,15 @@ $data = json_decode($postData, true);
 // Any other user posts their own settings, and filling a blank field of theirs
 // from the environment would hand the instance SMTP credentials to whatever
 // host they typed in.
-$managedFields = $userId === 1 ? wallos_get_effective_admin_configuration($db)['managed_fields'] : [];
-$data = wallos_fill_managed_form_fields($data, [
+$managedFields = $userId === 1 ? subzero_get_effective_admin_configuration($db)['managed_fields'] : [];
+$data = subzero_fill_managed_form_fields($data, [
     'smtpaddress' => 'smtp_address',
     'smtpport' => 'smtp_port',
     'encryption' => 'encryption',
     'smtpusername' => 'smtp_username',
     'smtppassword' => 'smtp_password',
     'fromemail' => 'from_email',
-], $managedFields, wallos_get_admin_settings($db));
+], $managedFields, subzero_get_admin_settings($db));
 
 if (
     !isset($data["smtpaddress"]) || $data["smtpaddress"] == "" ||
@@ -72,7 +72,7 @@ if (
     }
     $smtpUsername = $data["smtpusername"];
     $smtpPassword = $data["smtppassword"];
-    $fromEmail = $data["fromemail"] ? $data['fromemail'] : "wallos@wallosapp.com";
+    $fromEmail = $data["fromemail"] ? $data['fromemail'] : "subzero@example.com";
 
     $mail = new PHPMailer(true);
     $mail->CharSet = "UTF-8";
@@ -100,10 +100,10 @@ if (
     $email = $user['email'];
     $name = $user['username'];
 
-    $mail->setFrom($fromEmail, 'Wallos App');
+    $mail->setFrom($fromEmail, 'SubZero App');
     $mail->addAddress($email, $name);
 
-    $mail->Subject = translate('wallos_notification', $i18n);
+    $mail->Subject = translate('subzero_notification', $i18n);
     $mail->Body = translate('test_notification', $i18n);
 
     try {

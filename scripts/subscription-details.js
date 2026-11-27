@@ -27,7 +27,7 @@ function showSubscriptionDetails(event, id) {
     });
 }
 
-// Wallos language codes (zh_cn, pt_br, sr_lat) are not BCP 47 tags, which Intl rejects
+// SubZero language codes (zh_cn, pt_br, sr_lat) are not BCP 47 tags, which Intl rejects
 function detailsLocale() {
   return (window.lang || 'en').replace('sr_lat', 'sr-Latn').replace(/_/g, '-');
 }
