@@ -5,139 +5,212 @@
     <img alt="SubZero" src="./images/siteicons/subzero.png" width="215">
   </picture>
 
-  <p>SubZero: Open-Source Personal Subscription Tracker</p>
+  <h3>See the Big Picture of your money.</h3>
 
-  [![Stars](https://img.shields.io/github/stars/Flowthread/SubZero?style=flat-square)](https://github.com/Flowthread/SubZero)
-  [![Docker](https://img.shields.io/docker/pulls/flowthread/subzero?style=flat-square)](https://hub.docker.com/r/flowthread/subzero)
-  [![GitHub contributors](https://img.shields.io/github/contributors/Flowthread/SubZero?style=flat-square)](https://github.com/Flowthread/SubZero/graphs/contributors)
+  <p><strong>SubZero</strong> turns invisible, forgotten monthly subscriptions into one clear picture of the wealth you are leaking.</p>
+
+  <p>
+    <a href="./LICENSE.md"><img alt="License: GPLv3" src="https://img.shields.io/badge/license-GPLv3-2563EB?style=flat-square"></a>
+    <img alt="PHP" src="https://img.shields.io/badge/PHP-8.x-93C5FD?style=flat-square&logo=php&logoColor=white">
+    <img alt="Docker" src="https://img.shields.io/badge/docker-flowthread%2Fsubzero-1D4ED8?style=flat-square&logo=docker&logoColor=white">
+    <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-2563EB?style=flat-square">
+    <img alt="Self-hosted" src="https://img.shields.io/badge/data-never%20leaves%20your%20server-1D4ED8?style=flat-square">
+  </p>
+
+  <p>
+    <img alt="SMBP FinHack" src="https://img.shields.io/badge/SMBP%20FinHack-Finance%20Track-93C5FD?style=flat-square">
+    <img alt="Theme" src="https://img.shields.io/badge/theme-Small%20Money%2C%20Big%20Plan-2563EB?style=flat-square">
+    <a href="./README.zh.md"><img alt="繁體中文" src="https://img.shields.io/badge/README-繁體中文-1D4ED8?style=flat-square"></a>
+  </p>
+
+  <sub><a href="./README.zh.md">繁體中文版</a> · <a href="./docs/research/subscription-fatigue-2026.md">Full research</a> · <a href="./docs/research/subscription-fatigue-2026.zh.md">完整研究</a></sub>
 </div>
 
+---
 
-## Table of Contents
+## 💸 The problem: a 2.5× blind spot in every student budget
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-    - [Baremetal](#baremetal)
-    - [Docker](#docker)
-  - [Installation](#installation)
-    - [Baremetal](#baremetal-1)
-      - [Updating](#updating)
-    - [Docker](#docker-1)
-    - [Docker-Compose](#docker-compose)
-- [Usage](#usage)
-- [Screenshots](#screenshots)
-- [OIDC](#oidc)
-- [AI Recommendations](#ai-recommendations)
-- [API Documentation](#api-documentation)
-- [Contributing](#contributing)
-  - [Contributors](#contributors)
-  - [Translations](#translations)
-- [License](#license)
-- [Links](#links)
+Ask a student what they spend on subscriptions and they will say **"about $86 a month."**
+Add up the actual card statements and the number is **$219 a month.**
 
-## Introduction
+That gap — the **perception gap** — is not carelessness. It is a structural feature of how modern money moves:
 
-SubZero is a powerful, open-source, and self-hostable web application designed to empower you in managing your finances with ease. Say goodbye to complicated spreadsheets and expensive financial software – SubZero simplifies the process of tracking expenses and helps you gain better control over your financial life.
+| What it feels like | What is actually happening |
+| --- | --- |
+| "It's only $4.99." | **72%** of consumers put every subscription on auto-pay, so nothing is ever re-approved. |
+| "I'd remember a charge like that." | **74%** say recurring charges are easy to forget — and **59.9%** currently pay for a subscription they have not used in 30+ days. |
+| "I know roughly what I spend." | **89%** underestimate it, and **63%** still cannot estimate their monthly total correctly. |
+| "I'd cancel if it were a real problem." | **52%** of consumers cancelled at least one subscription in the past year — only after noticing. |
 
-## Features
+```mermaid
+flowchart LR
+    A["🧾 11 subscriptions<br/>across 3 cards"] --> B["🙈 Recall<br/>'about $86 / month'"]
+    A --> C["🔍 Itemized audit<br/>'$219 / month'"]
+    B --> D["😮 2.5× perception gap"]
+    C --> D
+    D --> E["💸 $133 / month leaking<br/>$1,596 / year"]
+    E --> F["🌱 Redirected at 8%<br/>compounds into six figures"]
+```
 
-- Subscription Management: Keep track of your recurring subscriptions and payments, ensuring you never miss a due date.
-- Category Management: Organize your expenses into customizable categories, enabling you to gain insights into your spending habits.
-- Multi-Currency support: SubZero supports multiple currencies, allowing you to manage your finances in the currency of your choice.
-- Currency Conversion: Integrates with the Fixer API so you can get exchange rates and see all your subscriptions on your main currency.
-- Data Privacy: As a self-hosted application, SubZero ensures that your financial data remains private and secure on your own server.
-- Customization: Tailor SubZero to your needs with customizable categories, currencies, themes and other display options.
-- Sorting Options: Allowing you to view your subscriptions from different perspectives.
-- Logo Search: SubZero can search the web for the logo of your subscriptions if you don't have them available for upload.
-- Mobile view: SubZero on the go.
-- Statistics: Another perspective into your spendings.
-- Notifications:  SubZero supports multiple notification methods (email, discord, pushover, telegram, gotify and webhooks). Get notified about your upcoming payments.
-- Multi Language support.
-- OIDC with OAuth
-- AI Recommendations with ChatGPT, Gemini, OpenRouter, a local Ollama or any OpenAI-compatible API
+For students the leak lands harder than for anyone else:
 
-## Getting Started
+- 🎓 **Gen Z wastes $27/month ($324/year)** on unused subscriptions — 28.6% above the US adult average of $21.
+- 📉 Gen Z scores **38%** on the 2026 TIAA Institute–GFLEC Personal Finance Index, the lowest of any generation, against a national 10-year low of 47%.
+- 📒 **79.9%** of college students keep no detailed financial records (30.3% keep none at all, 49.6% keep partial ones).
+- 🚨 A forgotten free-trial conversion averages **$34.31**; for **37.8%** of affected people it forced cutbacks elsewhere, and **21.7%** had to borrow from family.
+- 🧊 **Discount cliffs:** student pricing that silently reverts to full price at annual re-verification — the classic zombie-subscription factory.
 
-See instructions to run SubZero below.
+> Small money, big plan. The point is not that $27 is a lot. The point is that **$27 a month, invisible, is $94,257 over a working life** — and no bank statement ever shows you that number.
 
-### Prerequisites
+---
 
-#### Baremetal
+## ❄️ What SubZero does
 
-- NGINX or APACHE websever running
-- PHP 8.3 with the following modules enabled:
-    - curl
-    - dom
-    - gd
-    - intl
-    - openssl
-    - sqlite3
-    - zip
-    - mbstring
-    - fpm
+SubZero is a self-hosted subscription tracker that refuses to hide the truth. Every charge is itemized, counted, compounded, and shown back to you as **one Big Picture** — monthly, yearly, and across the decades where it actually matters.
 
-#### Docker
+| | Feature | Why it matters for the perception gap |
+| --- | --- | --- |
+| 🧾 | **Subscription ledger** — billing cycle, category, payment method, currency, notes | Itemizing is the one act that closes the gap; recall never will |
+| 🔍 | **Logo search** — find a service's logo automatically | Low friction means the ledger actually gets filled in |
+| 📅 | **Renewal calendar** | Turns "someday" into a date you can see |
+| 🔔 | **Pre-charge nudges** — email, Telegram, Discord, Pushover, Gotify, ntfy, webhooks | You get the chance to cancel *before* the money leaves |
+| 📊 | **Statistics & budgets** | Shows where the leak concentrates, by category and by month |
+| 🌍 | **Multi-currency with live FX** (Fixer API) | One true total, even when services bill in different currencies |
+| 🤖 | **AI recommendations** — ChatGPT, Gemini, OpenRouter, local Ollama, or any OpenAI-compatible API | Turns a spreadsheet into three concrete moves you can make today |
+| 👥 | **Household members** | Shared plans, shared blind spots |
+| 📱 | **Installable PWA**, mobile-first, dark mode | Check it in the 30 seconds before a renewal hits |
+| 🔐 | **2FA, OIDC/OAuth, self-hosted SQLite** | Financial data never leaves a server you control |
+| 🗓️ | **iCal feed** | Renewals land in the calendar you actually look at |
+| 🌐 | **Multi-language** | Financial literacy should not require English |
 
-- Docker
+---
 
-### Installation
+## 🧭 How it works
 
-#### Baremetal
+```mermaid
+flowchart TD
+    S["➕ Add a subscription<br/>logo search · cycle · category"] --> L["📅 Renewal calendar<br/>every charge has a date"]
+    L --> N["🔔 Pre-charge nudge<br/>email · chat · webhook"]
+    L --> P["📊 The Big Picture<br/>month · year · decade"]
+    P --> C["🔮 Compounding view<br/>what the leak becomes if invested"]
+    P --> I["🤖 AI recommendations<br/>cut · downgrade · go annual"]
+    I --> R["♻️ Reclaim<br/>cancel idle, redirect the cash"]
+    R --> P
+```
 
-1. Download or clone this repo and move the files into your web root - usually `/var/www/html`
-2. Rename `/db/subzero.empty.db` to `/db/subzero.db`
-3. Open the app in your browser — migrations run automatically on the registration page
-4. Add the following scripts to your cronjobs with `crontab -e`
+The loop matters more than any single screen: **see the leak → act before the charge → watch the reclaimed money compound.**
+
+---
+
+## 🖼️ A look inside
+
+<div align="center">
+
+**Subscriptions — light & dark**
+
+<img alt="Subscriptions, light theme" src="./screenshots/subzero-subscriptions-light.png" width="49%">
+<img alt="Subscriptions, dark theme" src="./screenshots/subzero-subscriptions-dark.png" width="49%">
+
+**The Big Picture — dashboard & statistics**
+
+<img alt="Dashboard, light theme" src="./screenshots/subzero-dashboard-light.png" width="49%">
+<img alt="Dashboard, dark theme" src="./screenshots/subzero-dashboard-dark.png" width="49%">
+
+<img alt="Statistics" src="./screenshots/subzero-stats.png" width="49%">
+<img alt="Renewal calendar" src="./screenshots/subzero-calendar.png" width="49%">
+
+**Adding a subscription**
+
+<img alt="Add subscription form" src="./screenshots/subzero-form.png" width="70%">
+
+**On the phone — where the renewal actually hits**
+
+<img alt="Mobile subscriptions, light" src="./screenshots/subzero-subscriptions-mobile-light.png" width="24%">
+<img alt="Mobile subscriptions, dark" src="./screenshots/subzero-subscriptions-mobile-dark.png" width="24%">
+<img alt="Mobile dashboard, light" src="./screenshots/subzero-dashboard-mobile-light.png" width="24%">
+<img alt="Mobile dashboard, dark" src="./screenshots/subzero-dashboard-mobile-dark.png" width="24%">
+
+</div>
+
+---
+
+## 🔮 The compounding view: why $27 is not $27
+
+The Big Picture is deliberately not a monthly number. It is the same charge projected across the horizon where it actually matters.
+
+| Monthly leak | 1 year | 4 years of college | 4 years at 6.5% loan interest | 10 years invested @ 8% | 40 years invested @ 8% |
+| --- | --- | --- | --- | --- | --- |
+| $5 | $60 | $240 | $273 | $915 | **$17,455** |
+| $10 | $120 | $480 | $546 | $1,829 | **$34,910** |
+| $15 | $180 | $720 | $820 | $2,744 | **$52,365** |
+| $21 *(US average waste)* | $252 | $1,008 | $1,148 | $3,842 | **$73,311** |
+| $27 *(Gen Z average waste)* | $324 | $1,296 | $1,476 | $4,940 | **$94,257** |
+| $50 | $600 | $2,400 | $2,732 | $9,147 | **$174,550** |
+
+Future value of a redirected monthly amount, monthly compounding:
+
+```
+FV = P × ((1 + r/12)^(12t) − 1) / (r/12)
+```
+
+Across every tier above, the 40-year opportunity cost of a forgotten charge is **5.5× the cash actually spent** at a 7% real return, and **7.3×** at an 8% nominal return.
+
+And unlike giving up coffee, cancelling a zombie subscription costs you **nothing** — you are already receiving zero utility from it. That is why SubZero is not a guilt app: it is a **zero-sacrifice** wealth recovery tool.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TB
+    subgraph Client["Client"]
+        PWA["Installable PWA<br/>mobile-first · dark mode"]
+    end
+
+    subgraph Server["Self-hosted PHP 8"]
+        API["JSON endpoints<br/>/api/*"]
+        APP["Pages<br/>subscriptions · stats · calendar · settings"]
+        CRON["Cron jobs<br/>reminders · FX sync · AI recommendations"]
+        DB[("SQLite<br/>your data, your disk")]
+    end
+
+    subgraph External["Optional integrations"]
+        FX["Fixer API<br/>exchange rates"]
+        LLM["LLM provider<br/>OpenAI · Gemini · OpenRouter · Ollama"]
+        NOTIFY["Email · Telegram · Discord<br/>Pushover · Gotify · ntfy · webhooks"]
+        LOGO["Logo search"]
+    end
+
+    PWA --> APP --> API --> DB
+    CRON --> DB
+    CRON --> NOTIFY
+    CRON --> LLM
+    API --> FX
+    API --> LOGO
+    API --> NOTIFY
+```
+
+Every integration is optional. With none configured, SubZero still works fully against its own SQLite file: no account, no telemetry, no cloud.
+
+---
+
+## 🚀 Quick start
+
+### 🐳 Docker (fastest)
 
 ```bash
-0 1 * * * php /var/www/html/endpoints/cronjobs/updatenextpayment.php >> /var/log/cron/updatenextpayment.log 2>&1
-0 2 * * * php /var/www/html/endpoints/cronjobs/updateexchange.php >> /var/log/cron/updateexchange.log 2>&1
-0 8 * * * php /var/www/html/endpoints/cronjobs/sendcancellationnotifications.php >> /var/log/cron/sendcancellationnotifications.log 2>&1
-0 9 * * * php /var/www/html/endpoints/cronjobs/sendnotifications.php >> /var/log/cron/sendnotifications.log 2>&1
-*/2 * * * * php /var/www/html/endpoints/cronjobs/sendverificationemails.php >> /var/log/cron/sendverificationemail.log 2>&1
-*/2 * * * * php /var/www/html/endpoints/cronjobs/sendresetpasswordemails.php >> /var/log/cron/sendresetpasswordemails.log 2>&1
-0 */6 * * * php /var/www/html/endpoints/cronjobs/checkforupdates.php >> /var/log/cron/checkforupdates.log 2>&1
-30 1 * * 1 php /var/www/html/endpoints/cronjobs/storetotalyearlycost.php >> /var/log/cron/storetotalyearlycost.log 2>&1
-30 3 * * 1 php /var/www/html/endpoints/cronjobs/generaterecommendations.php weekly >> /var/log/cron/generaterecommendations.log 2>&1
-0 4 1 * * php /var/www/html/endpoints/cronjobs/generaterecommendations.php monthly >> /var/log/cron/generaterecommendations.log 2>&1
+docker run -d --name subzero \
+  -v /path/to/config/subzero/db:/var/www/html/db \
+  -v /path/to/config/subzero/logos:/var/www/html/images/uploads/logos \
+  -e TZ=Europe/Berlin -p 8282:80 --restart unless-stopped \
+  flowthread/subzero:latest
 ```
 
-5. If your web root is not `/var/www/html/` adjust the cronjobs above accordingly.
-6. **Apache only:** the repo ships a `.htaccess` that denies access to `db/` and `.tmp/` and to `*.db` files. Make sure your virtual host has `AllowOverride All` so it is honored, and check that `https://your-host/db/subzero.db` returns 403. Without it the whole database, including password hashes, can be downloaded. NGINX users get the same protection from the shipped `nginx.conf`.
+Open `http://localhost:8282` and create the first account.
 
-#### Updating
+### 🧩 Docker Compose
 
-1. Re-download the repo and move the files into the correct folder or do `git pull` (if you used git clone before)
-2. Check the [Prerequisites](#baremetal) and install / enable the missing ones, if any.
-3. Run http://domain.example/endpoints/db/migrate.php if you are logged in, or via CLI run:
-```bash
-php /var/www/html/endpoints/db/migrate.php
-```
-
-#### Docker
-
-```bash
-docker run -d --name subzero -v /path/to/config/subzero/db:/var/www/html/db \
--v /path/to/config/subzero/logos:/var/www/html/images/uploads/logos \
--e TZ=Europe/Berlin -p 8282:80 --restart unless-stopped \
-flowthread/subzero:latest
-```
-
-Disable healthcheck (optional, e.g., for Docker <25 or faster startup reporting):
-
-```bash
-docker run -d --name subzero -v /path/to/config/subzero/db:/var/www/html/db \
--v /path/to/config/subzero/logos:/var/www/html/images/uploads/logos \
--e TZ=Europe/Berlin -p 8282:80 --restart unless-stopped \
---health-cmd=NONE \
-flowthread/subzero:latest
-```
-
-### Docker Compose
-
-```
+```yaml
 services:
   subzero:
     container_name: subzero
@@ -145,162 +218,133 @@ services:
     ports:
       - "8282:80/tcp"
     environment:
-      TZ: 'America/Toronto'
-    # Volumes store your data between container upgrades
+      TZ: 'Asia/Hong_Kong'
     volumes:
       - './db:/var/www/html/db'
       - './logos:/var/www/html/images/uploads/logos'
     restart: unless-stopped
 ```
 
-Disable healthcheck (optional, e.g., for Docker <25 or faster startup reporting):
-
-```
-services:
-  subzero:
-    container_name: subzero
-    image: flowthread/subzero:latest
-    ports:
-      - "8282:80/tcp"
-    environment:
-      TZ: 'America/Toronto'
-    volumes:
-      - './db:/var/www/html/db'
-      - './logos:/var/www/html/images/uploads/logos'
-    restart: unless-stopped
-    healthcheck:
-      test: ["NONE"]
+```bash
+docker compose up -d
 ```
 
-## Usage
+### 🛠️ Bare metal
 
-Just open the browser and open `ip:port` of the machine running subzero.  
-On the first time you run subzero a user account must be created.  
-Go to settings and personalise your Avatar and add members of your household. While there add / remove any categories and currencies.  
-Get a free API Key from [Fixer](https://fixer.io/#pricing_plan) and add it in the settings.  
-If you want to trigger an Update of the exchange rates, change your main currency after adding the API Key, and then change it back to your preferred one.  
+1. **PHP 8.x** with `curl`, `gd`, `intl`, `mbstring`, `pdo_sqlite`, `sqlite3`.
+2. Drop the repository in your web root (`/var/www/html` in the examples below).
+3. Make `db/` and `images/uploads/logos/` writable by the web server.
+4. Add the cron jobs:
 
-## Screenshots
+```cron
+*/2 * * * * php /var/www/html/endpoints/cronjobs/sendcancellationnotifications.php
+*/2 * * * * php /var/www/html/endpoints/cronjobs/sendnotifications.php
+*/2 * * * * php /var/www/html/endpoints/cronjobs/sendverificationemails.php
+*/2 * * * * php /var/www/html/endpoints/cronjobs/sendresetpasswordemails.php
+0 */6 * * * php /var/www/html/endpoints/cronjobs/checkforupdates.php
+30 1 * * 1 php /var/www/html/endpoints/cronjobs/storetotalyearlycost.php
+30 3 * * 1 php /var/www/html/endpoints/cronjobs/generaterecommendations.php weekly
+0 4 1 * * php /var/www/html/endpoints/cronjobs/generaterecommendations.php monthly
+```
 
-![Screenshot](screenshots/subzero-subscriptions-light.png)
+> 🔒 **Keep the database private.** The shipped `.htaccess` (Apache) and `nginx.conf` (NGINX) block `db/`, `.tmp/` and `*.db`. On Apache set `AllowOverride All`, then confirm that `https://your-host/db/subzero.db` returns **403** — otherwise the database, password hashes included, is downloadable.
 
-<details>
-<summary>See more screenshots</summary>
+### 🔑 Optional keys
 
-![Screenshot](screenshots/subzero-subscriptions-dark.png)
-
-![Screenshot](screenshots/subzero-subscriptions-popup.png)
-
-![Screenshot](screenshots/subzero-dashboard-light.png)
-
-![Screenshot](screenshots/subzero-dashboard-dark.png)
-
-![Screenshot](screenshots/subzero-stats.png)
-
-![Screenshot](screenshots/subzero-calendar.png)
-
-![Screenshot](screenshots/subzero-form.png)
-
-![Screenshot](screenshots/subzero-subscriptions-mobile-light.png) ![Screenshot](screenshots/subzero-subscriptions-mobile-dark.png)
-
-![Screenshot](screenshots/subzero-subscriptions-mobile-sheet.png)
-
-![Screenshot](screenshots/subzero-dashboard-mobile-light.png) ![Screenshot](screenshots/subzero-dashboard-mobile-dark.png)
-
-</details>
-
-## OIDC
-
-OIDC can be enabled on the Admin page and can be used with providers that support OAuth.
-SubZero can also resolve OIDC settings declaratively from environment variables. When an `OIDC_*` variable is set, it overrides the corresponding database value at runtime without rewriting the database.
-
-If `OIDC_ISSUER` is set, SubZero will fetch `/.well-known/openid-configuration` at runtime and use discovery for the authorization, token, and user info endpoints unless a more specific endpoint variable is also set.
-
-| Environment Variable | UI Equivalent |
+| Purpose | What you need |
 | --- | --- |
-| `OIDC_ENABLED` | `Enable OIDC/OAuth` |
-| `OIDC_PROVIDER_NAME` | `Provider Name` |
-| `OIDC_CLIENT_ID` | `Client ID` |
-| `OIDC_CLIENT_SECRET` | `Client Secret` |
-| `OIDC_CLIENT_SECRET_FILE` | `Client Secret` |
-| `OIDC_ISSUER` | No direct UI field |
-| `OIDC_AUTH_URL` | `Auth URL` |
-| `OIDC_TOKEN_URL` | `Token URL` |
-| `OIDC_USERINFO_URL` | `User Info URL` |
-| `OIDC_REDIRECT_URL` | `Redirect URL` |
-| `OIDC_LOGOUT_URL` | `Logout URL` |
-| `OIDC_USER_IDENTIFIER` | `User Identifier Field` |
-| `OIDC_SCOPES` | `Scopes` |
-| `OIDC_AUTO_CREATE_USER` | `Create user automatically` |
-| `OIDC_DISABLE_PASSWORD_LOGIN` | `Disable password login` |
-| `OIDC_REQUIRE_EMAIL_VERIFIED` | `Require verified email for account linking` |
+| Live currency conversion | [Fixer](https://fixer.io/) API key |
+| AI recommendations | Any OpenAI-compatible endpoint and key (OpenAI, Gemini, OpenRouter, Ollama) |
+| Notifications | SMTP, Telegram bot, Discord webhook, Pushover, Gotify, ntfy, or a generic webhook |
 
-### SSRF allowlist
+---
 
-SubZero blocks webhook, SMTP, and OIDC endpoint URLs that resolve to private/link-local/loopback addresses unless the host is present in the Security Settings allowlist. Normally that allowlist is edited through the Admin UI, which requires a manual login before OIDC can be used against an identity provider on a private address (e.g. a self-hosted IdP at `auth.example.com`).
+## 🧪 Tests
 
-Setting the `SSRF_ALLOWLIST` environment variable overrides the database value entirely (same full-override semantics as the `OIDC_*` variables above), so the allowlist can be provisioned on first boot with no manual UI step. It accepts a comma-separated list of hosts/IPs, optionally with a port (e.g. `SSRF_ALLOWLIST=auth.example.com,192.168.1.100:8123`). While set, the Security Settings field in the Admin UI is shown but disabled.
+```bash
+php tests/run.php
+node tests/csv_export.test.js
+node tests/theme_body_classes.test.js
+```
 
-## AI Recommendations
+---
 
-SubZero can ask an AI model for ways to save money on your subscriptions.
-Each user sets it up under Settings, in the AI Recommendations section: enable it, choose a provider, then select **Test** to load the available models, pick one and save.
+## 🎯 How SubZero maps to the judging criteria
 
-| Provider | Needs |
+| Criterion | Weight | Where SubZero answers it |
+| --- | --- | --- |
+| 👥 **User need & problem understanding** | 25% | The perception gap is quantified, not asserted: $86 believed vs $219 actual, 59.9% holding zombie subscriptions, Gen Z at $27/month with a 38% literacy score. Students are the target because the leak is largest relative to their income. |
+| 🧩 **Prototype & usability** | 30% | A working, installable, self-hosted app: add a subscription in seconds with logo search, see the Big Picture immediately, get nudged before a charge, check it on a phone in dark mode. |
+| 💰 **Feasibility & costs** | 25% | Runs on a small VPS or a home server: PHP 8 + SQLite, no paid tier, no per-user pricing, no third party holding financial data. Optional integrations are free or bring-your-own-key. |
+| ✨ **Originality & learning** | 20% | Reframes subscription tracking from "list your bills" to "value the leak across a lifetime" — the compounding view is the product, not a settings screen. |
+
+---
+
+## 🤖 AI tools and usage
+
+Disclosed in full:
+
+| Tool | Role |
 | --- | --- |
-| ChatGPT | An OpenAI API key |
-| Gemini | A Google AI Studio API key |
-| OpenRouter | An OpenRouter API key |
-| Local Ollama | The Ollama URL, e.g. `http://localhost:11434` |
-| OpenAI Compatible | The API base URL, e.g. `http://localhost:11434/v1`, and an API key if the server requires one |
+| **OpenHands** (AI software-engineering agent) | Rebrand and code refactor, SVG logo design and asset pipeline, documentation and research synthesis, visual verification of the running app |
+| **In-product AI recommendations** | Optional feature: the app sends a compact summary of your subscriptions to the LLM provider **you** configure (OpenAI, Gemini, OpenRouter, Ollama or any OpenAI-compatible API) and returns concrete cost-reduction suggestions. Disabled unless you add a key. |
+| **No AI in the money math** | Totals, projections and compounding are deterministic SQL and PHP, so every number stays auditable. |
 
-**Generate Recommendations** runs it on demand; the run schedule can also repeat it weekly or monthly.
-Recommendations are based on your active subscriptions and household members, and appear on the dashboard.
-When AI is enabled with a model saved and the interface language is not English, the categories section of the settings page can also translate category names into that language.
+---
 
-A local Ollama or OpenAI-compatible server on a private address is blocked unless its host is in the [SSRF allowlist](#ssrf-allowlist).
-For any user other than the first (admin) account, the admin also has to enable **Allow standard users to use the Webhook Allowlist** in the Security Settings. The host still has to be in the allowlist; enabling the setting alone is not enough.
+## 🔐 Privacy & security
 
-## API Documentation
+- 🏠 **Self-hosted by design.** Subscriptions, budgets and balances live in a SQLite file on your own machine.
+- 🚫 **No telemetry, no analytics, no account with us.**
+- 🔑 **2FA and OIDC/OAuth** supported for login.
+- 🛡️ **Hardened defaults** — database and temp paths are blocked at the web-server layer.
+- 🔌 **Integrations are opt-in** and bring-your-own-key; nothing is sent anywhere until you configure it.
 
-SubZero provides a comprehensive API that allows you to interact with the application programmatically. The endpoints live under [`api/`](api) in this repository.
+---
 
-## Contributing
+## 📊 The research behind the pitch
 
-Feel free to open Pull requests with bug fixes and features. I'll do my best to keep an eye on those.  
-Feel free to open issues with bug reports or feature requests. Bug fixes will take priority.  
-I welcome contributions from the community and look forward to working with you to improve this project.
+SubZero is built on a market analysis of subscription fatigue, zombie subscriptions and student financial vulnerability. The full reports, with methodology notes, national benchmarks, regulatory timelines and source list, live in the repository:
 
-### Contributors
+- 🇬🇧 **[Full research report (English)](./docs/research/subscription-fatigue-2026.md)**
+- 🇭🇰 **[完整研究報告（繁體中文）](./docs/research/subscription-fatigue-2026.zh.md)**
 
-<a href="https://github.com/Flowthread/SubZero/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Flowthread/SubZero" />
-</a>
+Headline numbers:
 
-### Translations
+| Signal | Figure |
+| --- | --- |
+| Core global subscription economy | **$565B – $739B** ($3.09T including subscription e-commerce) |
+| Adults holding at least one paid subscription | **78%** (avg 5.6 services; 8.2 across all categories) |
+| Consumers reporting subscription fatigue | **~41%**, rising to 87% of Gen Z streaming subscribers |
+| US subscribers paying for something unused 30+ days | **59.9%** (avg 2.6 idle services) |
+| Average annual waste per US subscriber | **$252 – $321** |
+| Perception gap (believed vs actual) | **$86 vs $219 per month** — 2.5× |
+| Gen Z unused-subscription waste | **$27/month, $324/year** |
+| Gen Z financial literacy score | **38%**, lowest of any generation |
+| UK unwanted subscriptions | **~10M contracts, £1.6B/year** |
 
-If you want to contribute with a translation of subzero:
-- Add your language code to `includes/i18n/languages.php` in the format `"en" => ["name" => "English", "dir" => "ltr"],`. Please use the original language name and not the english translation.
-- Create a copy of the file `includes/i18n/en.php` and rename it to the language code you used above. Example: pt.php for "pt" => ["name" => "Português", "dir" => "ltr"],.
-- Translate all the values on the language file to the new language. (Incomplete translations will not be accepted).
-- Create a copy of the file `scripts/i18n/en.js` and rename it to the language code you used above. Example: pt.js for "pt" => ["name" => "Português", "dir" => "ltr"],.
-- Translate all the values on the language file to the new language. (Incomplete translations will not be accepted).
+---
 
-## License
+## 🗺️ Roadmap
 
-This project is licensed under the [GNU General Public License, Version 3](LICENSE.md) - see the [LICENSE.md](LICENSE.md) file for details.
+- [x] Itemized ledger, calendar, statistics, budgets, multi-currency
+- [x] Pre-charge notifications across email and chat platforms
+- [x] AI cost-reduction recommendations
+- [x] Installable PWA with dark mode, 2FA and OIDC
+- [ ] 🧊 **Big Picture v2** — lifetime leak projection as the default home screen
+- [ ] 📈 Redirect-to-invest plan: turn reclaimed money into a tracked goal
+- [ ] 🎓 Campus mode: student discount cliff warnings at re-verification dates
+- [ ] 🤝 Household split view for shared plans
+- [ ] 🧾 Statement import (CSV) to bootstrap the ledger from a bank export
 
-### Why GPLv3?
+---
 
-I chose the GNU General Public License version 3 (GPLv3) for this project because it ensures that the software remains open source and freely available to the community. GPLv3 mandates that any derivative works or modifications must also be released under the same license, promoting the principles of software freedom.
+## 📄 License
 
-I strongly believe in the importance of open source software and the collaborative nature of development, and I invite contributors to help improve this project.
+Released under the **[GNU General Public License v3](./LICENSE.md)**.
 
-### Credits
+SubZero builds on the open-source Wallos codebase. Wallos and its contributors remain the authors of the original work, and this distribution keeps the same GPLv3 license and the same promise: software that stays open, inspectable, and free for the people it is meant to help.
 
-SubZero is a rebrand of [Wallos](https://github.com/ellite/Wallos), the open-source subscription tracker by the Wallos contributors. The original work remains available under the same GPLv3 license.
-
-## Links
-
-- Repository: [github.com/Flowthread/SubZero](https://github.com/Flowthread/SubZero)
-- Issues and feature requests: [github.com/Flowthread/SubZero/issues](https://github.com/Flowthread/SubZero/issues)
+<div align="center">
+  <sub>❄️ <strong>SubZero</strong> — small money, big plan. See the Big Picture before the charge hits.</sub>
+</div>
